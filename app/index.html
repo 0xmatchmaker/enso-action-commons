@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>厄尔尼诺观测站 · ENSO Observatory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ENSO OBSERVATORY · MVP</p>
+      <h1>厄尔尼诺观测站</h1>
+      <p class="subtitle">中文优先的全球影响监测入口，先把事实、来源和更新时间放在一起。</p>
+      <p class="notice">样例快照截至 2026-12-21。这里展示公开资料中的观测与研究入口，不替代官方预报，也不自行作科学归因。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="controls" aria-label="筛选器">
+      <label>监测维度<select id="dimension"><option value="all">全部维度</option></select></label>
+      <label>信息状态<select id="status"><option value="all">全部状态</option><option value="observed">已观测</option><option value="forecast">机构预测</option><option value="research">历史研究</option></select></label>
+      <span id="count" class="count"></span>
+    </section>
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <section class="sources">
+      <div class="section-heading"><h2>原始来源</h2><p>每条记录都关联来源类型、日期与链接。</p></div>
+      <div id="source-list" class="source-list"></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>开源项目 · MIT License</span><a href="https://github.com/" rel="noreferrer">欢迎在 GitHub 参与贡献</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
