@@ -17,6 +17,30 @@
 
 校验器离线检查[提案规范](schemas/contribution.json)、任务范围、日期、引用结构，以及与现有目录、示例和其他提案重复的编号和中英文摘要。它只能提示部分疑似敏感信息。链接可访问性、原文含义、同义重复、授权和隐私需人复核。
 
+## 提交和维护者审核
+
+**确认前停在本机。** 先审阅原文、完整差异、新文件、署名和 Git 提交邮箱。本人确认哪些文件可以长期公开、目标仓库、分支与 PR 文案后再操作。未获得确认时只保留本机草稿。需要安装贡献 Skill 时，把 `skills/enso-contribute/` 复制到宿主的技能目录，仍在项目根目录运行命令。
+
+以已获确认的个人 Fork 为例，先核对 `fork` 指向自己的公开副本，确认暂存区没有其他文件。将示例文件名、分支及 `YOUR_LOGIN` 换成实际值。若准备提交的 diff 与已确认内容不同，停下来重新确认。
+
+```sh
+git remote -v
+git switch -c add/pe-anchovies-1972
+git add -- contributions/pe-anchovies-1972.json
+git diff --cached --check
+git diff --cached
+```
+
+下列命令会提交并公开内容。使用已登录的 GitHub CLI，按 [PR 模板](.github/pull_request_template.md)填写来源、边界与测试结果。也可以在个人 Fork 的网页上选择向上游 `main` 发起 PR。
+
+```sh
+git commit -m "补充秘鲁沿岸历史生态资料"
+git push -u fork add/pe-anchovies-1972
+gh pr create --repo 0xmatchmaker/enso-action-commons --base main --head YOUR_LOGIN:add/pe-anchovies-1972
+```
+
+维护者打开原始资料，逐项比对图表日期、范围、单位、两种语言、推断与引用许可，确认无隐私泄露、同义重复或未披露的冲突。复跑 `check` 与单测，无法核实就退回。CI 通过不会自动合并。提案合并后可用 `preview` 回查。若要加入应用，另开经人工审核的目录变更，同步 `data/sources.json`、`data/history.json` 或 `data/atlas.json` 与[发布记录契约](core-schema/record.json)。迁入时应保留出处和边界，避免两处同时保留同一条提案。推测、个人观察不作为已核实研究导入。
+
 ## 亲历者与审核人
 
 网页默认只保存浏览器草稿。提交前需要确认准确性与去标识化。页面分别询问匿名、网页、翻译、Agent 转述、再分发和长期公开权限，服务器不收集署名。投稿的自由文本和浏览器草稿均为本地明文，请勿填写真实姓名、敏感医疗细节、未成年人信息或精确地址。撤回凭证仅在提交时返回一次，由该浏览器保存。清除浏览器数据会失去凭证。

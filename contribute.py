@@ -7,14 +7,26 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import commons
 
 ROOT = Path(__file__).resolve().parent
 SCOPE = ("region", "layer", "coverage")
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-CONTACT = re.compile(r"[\w.+-]+@[\w.-]+\.\w+|(?:\+?\d[ -]?){10,15}\d|gh[pousr]_[\w]{20,}")
+CONTACT = re.compile(r"[\w.+-]+@[\w.-]+\.\w+|gh[pousr]_[\w]{20,}|github_pat_\w+")
+PHONE = re.compile(r"(?:\+?\d[ -]?){10,15}\d")
+
+
+def check_text(value, field):
+    # Publication identifiers can contain long runs of digits.
+    is_doi = value.startswith("https://doi.org/10.") and field.endswith(".source.url")
+    if (
+        CONTACT.search(value)
+        or (not is_doi and PHONE.search(value))
+        or any(unicodedata.category(c) in {"Cc", "Cs"} for c in value)
+    ):
+        raise ValueError(f"{field}: possible private data or control character")
 
 
 def unique_keys(pairs):
@@ -70,8 +82,7 @@ def validate(value, rule, field):
                 raise ValueError(f"{field}: invalid date") from exc
             if accessed > date.today():
                 raise ValueError(f"{field}: future date")
-        if CONTACT.search(value) or any(unicodedata.category(c) in {"Cc", "Cs"} for c in value):
-            raise ValueError(f"{field}: possible private data or control character")
+        check_text(value, field)
 
 
 def load_tasks(root):
@@ -85,28 +96,43 @@ def load_tasks(root):
             raise ValueError("tasks: expected id, region, layer, coverage, zh, en")
         if not all(isinstance(v, str) and v.strip() for v in row.values()):
             raise ValueError("tasks: expected nonempty strings")
+        for key, text in row.items():
+            check_text(text, f"tasks.{key}")
         key = row["id"]
         if not re.fullmatch(SLUG, key) or key in tasks:
             raise ValueError(f"tasks: invalid or duplicate id {key}")
         if row["region"] not in regions or row["layer"] not in commons.LAYERS:
             raise ValueError(f"{key}: unknown region or layer")
         dates = row["coverage"].split("/")
-        if (len(dates) > 2 or dates != sorted(dates)
-                or any(not re.fullmatch(r"[0-9]{4}(-(0[1-9]|1[0-2]))?", d) for d in dates)):
+        if (
+            len(dates) > 2
+            or dates != sorted(dates)
+            or any(not re.fullmatch(r"[0-9]{4}(-(0[1-9]|1[0-2]))?", d) for d in dates)
+        ):
             raise ValueError(f"{key}: invalid coverage")
         tasks[key] = row
     return tasks
 
 
 def check_source(url):
+    decoded = unquote(url)
+    check_text(decoded, "proposal.source.url")
     parts = urlsplit(url)
     host = parts.hostname or ""
     label = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
-    if (parts.scheme != "https" or not re.fullmatch(rf"(?:{label}\.)+[a-z]{{2,63}}", host)
-            or host.endswith((".local", ".localhost", ".internal", ".invalid", ".test", ".example"))
-            or host in {"example.com", "example.net", "example.org"}
-            or parts.netloc.lower() != host or "\\" in url or parts.query):
-        raise ValueError("source.url: use a public HTTPS permalink without credentials, port or query")
+    if (
+        parts.scheme != "https"
+        or not re.fullmatch(rf"(?:{label}\.)+[a-z]{{2,63}}", host)
+        or host.endswith((".local", ".localhost", ".internal", ".invalid", ".test", ".example"))
+        or host in {"example.com", "example.net", "example.org"}
+        or parts.netloc.lower() != host
+        or "\\" in url
+        or parts.query
+        or "=" in urlsplit(decoded).fragment
+    ):
+        raise ValueError(
+            "source.url: use a public HTTPS permalink without credentials, port or query"
+        )
 
 
 def normalized(value):
@@ -147,7 +173,7 @@ def check_all(root=ROOT):
         if directory.is_symlink() or not directory.is_dir():
             raise ValueError(f"{directory}: expected a directory")
         for path in sorted(directory.iterdir()):
-            if path.name == "README.md" and not path.is_symlink():
+            if path.name in {"README.md", ".DS_Store"} and path.is_file() and not path.is_symlink():
                 continue
             if path.suffix != ".json":
                 raise ValueError(f"{path}: only JSON proposals belong here")
@@ -162,9 +188,22 @@ def check_all(root=ROOT):
     return tasks, records
 
 
+def template(task_id, proposal_id):
+    """Prefill factual task metadata only. Never sign a contributor's declaration."""
+    task = load_tasks(ROOT).get(task_id)
+    if not task:
+        raise ValueError("unknown task (run tasks to find an id)")
+    schema = read(ROOT / "schemas/contribution.json")
+    validate(proposal_id, schema["properties"]["id"], "id")
+    item = {key: "" for key in schema["required"]}
+    item.update(id=proposal_id, task=task_id, **{k: task[k] for k in SCOPE})
+    item["source"] = {key: "" for key in schema["properties"]["source"]["required"]}
+    return item
+
+
 def preview(item):
     source = item["source"]
-    print(f"DRAFT · {item['task']} · {item['evidence']} / {item['status']}")
+    print(f"DRAFT · {item['id']} · {item['task']} · {item['evidence']} / {item['status']}")
     print(" · ".join(item[key] for key in SCOPE))
     print(item["zh"], item["en"], sep="\n")
     print("Scope —", item["scope"])
@@ -172,6 +211,7 @@ def preview(item):
     print(source["publisher"], source["title"], source["url"], sep=" · ")
     print(source["locator"], source["accessed"], sep=" · ")
     print("Evidence —", source["supports"])
+    print("Reuse —", item["reuse"])
     print("Local checks only. Verify source, privacy, reuse and diff before requesting consent.")
 
 
@@ -179,10 +219,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("tasks", help="show gaps without an example or proposal")
+    scaffold = commands.add_parser("template", help="print a blank proposal for a task")
+    scaffold.add_argument("task")
+    scaffold.add_argument("id")
     commands.add_parser("check", help="validate all examples and proposals")
     commands.add_parser("preview", help="print a local review draft").add_argument("id")
     args = parser.parse_args()
     try:
+        if args.command == "template":
+            print(json.dumps(template(args.task, args.id), ensure_ascii=False, indent=2))
+            return 0
         tasks, records = check_all()
         if args.command == "tasks":
             covered = {r["task"] for r in records.values()}

@@ -1,6 +1,6 @@
 # ENSO Action Commons
 
-**全球厄尔尼诺个体行动网络 · v0.2.1**　[English](#our-vision) · [特别致谢](#特别致谢)
+**全球厄尔尼诺个体行动网络 · v0.2.1**　[让 Agent 贡献](#让你的-agent-贡献一条公开知识) · [English](#our-vision) · [特别致谢](#特别致谢)
 
 ## 愿景
 
@@ -18,13 +18,19 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 ## 让你的 Agent 贡献一条公开知识
 
-把这句话交给能读仓库、查网页和执行命令的 Agent。
+把这句话交给能读仓库、查网页和执行命令的 Agent。也可以加上自己关心的领域。
 
-> 请读 https://github.com/0xmatchmaker/enso-action-commons 的 AGENTS.md，选一个公开任务，查证原文，补一条双语贡献并跑完校验，先给我看草稿，等我确认再提 PR。
+> 请读 https://github.com/0xmatchmaker/enso-action-commons 的 AGENTS.md，选一个还没覆盖的公开任务，查证原文，补一条双语贡献并跑完校验，先给我看来源、局限和改动，等我确认再提 PR。
+
+**一次实际试用**　一个没有对话历史的 Agent 在干净副本中只收到仓库位置和这句话。
+
+> 我是第一次参与，想了解厄尔尼诺对海洋生态的影响，请帮我从这里的公开任务里挑一个，查原文补一条有来源的贡献，跑完校验并把新手需要的做法写进 README，先给我看，别提交或发布。
+
+它选了东太平洋海表叶绿素，写出[双语示例](examples/pacific-chlorophyll-2015-10.json)，并补上了下方的建稿与检查步骤。实测到本地预览和单测为止，没有发测试 PR。示例不会进入实时简报。
 
 ### 第一次动手贡献
 
-准备好 Python 3.10+，在 `main` 分支的仓库根目录操作。无需安装 [Skill](skills/enso-contribute/SKILL.md)、登录或启动服务。`v0.2.1` 下载包不含贡献工具。已有 `main` 副本可跳过前两行。
+准备好 Python 3.10+，在 `main` 分支的仓库根目录操作。直接读 [AGENTS.md](AGENTS.md) 或 [enso-contribute Skill](skills/enso-contribute/SKILL.md) 即可，无需安装、登录或启动服务。`v0.2.1` 下载包不含贡献工具。已有 `main` 副本可跳过前两行。
 
 ```sh
 git clone --branch main https://github.com/0xmatchmaker/enso-action-commons.git enso-contribute
@@ -34,11 +40,16 @@ python3 contribute.py tasks
 ```
 
 1. **挑一个问题。** `tasks` 只列出尚无示例或草稿的[任务](tasks/tasks.json)。用地区、时段和中英文关键词查 `data/history.json`、`data/atlas.json`、`examples/` 和 `contributions/`，确认能补充什么。
-2. **核对原文和图注。** 例如[这份海洋生态示例](examples/pacific-chlorophyll-2015-10.json)引用的 [NASA 叶绿素图](https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/)中，2015 年 10 月只覆盖前 20 天，2014 年 10 月覆盖整月。记录两段日期，避免把图上的差异写成两个整月的变化率。
-3. **给草稿取名。** 参照[巴拿马示例](examples/pa-low-water-2015.json)新建 `contributions/<id>.json`。用小写英文字母、数字和连字符自取草稿编号 `id`，与文件名去掉 `.json` 后一致。把任务编号填入 `task`，照抄任务的 `region`、`layer`、`coverage`。
-4. **写一条有证据的关系。** 按[证据分类](CONTRIBUTING.md#公开证据提案)选择 `evidence` 和 `status`。用自己的话写中英文摘要，在 `scope` 和 `uncertainty` 里交代范围与局限。按[字段规范](schemas/contribution.json)填写来源，包括无查询参数的 HTTPS 固定链接、段落或图表、实际查阅日和原文支持的结论。
+2. **核对原文和图注。** 在 [NASA 叶绿素对照图](https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/)中，2015 年 10 月只覆盖前 20 天，2014 年 10 月覆盖整月。记录两段日期，避免把图上的差异写成两个整月的变化率。
+3. **给草稿取名。** 下面演示任务 `pe-fisheries` 和自取的草稿编号 `pe-anchovies-1972`。命令只打印 JSON，填好后另存为 `contributions/pe-anchovies-1972.json`。草稿编号与文件名去掉扩展名后一致，只用小写英文字母、数字和连字符。
 
-**核对草稿。** 下面的示范可以直接运行。任务 `pacific-ocean-color` 已有示例，所以不再出现在 `tasks` 中。检查自己的文件时，把 `preview` 的参数换成自己的草稿编号，最后一行改为 `cat contributions/<id>.json`，用实际编号替换 `<id>`。`preview` 只接收草稿编号，省去目录和扩展名。
+```sh
+python3 contribute.py template pe-fisheries pe-anchovies-1972
+```
+
+模板已填好任务的地区、图层和时段。按[证据分类](CONTRIBUTING.md#公开证据提案)标明科学研究、历史事件或待检验的推测。参照[巴拿马示例](examples/pa-low-water-2015.json)和[字段规范](schemas/contribution.json)写一条中英文摘要，在 `scope` 和 `uncertainty` 里交代范围与局限。附原始链接、段落或图表、实际查阅日和原文支持的结论。只链接公开材料并自行概述时，`reuse` 填 `public-link-own-summary`。
+
+**核对草稿。** 下面用已有的海洋生态示例演示。任务 `pacific-ocean-color` 已有示例，所以不再出现在 `tasks` 中。`preview` 只接收草稿编号，省去目录和扩展名。
 
 ```sh
 python3 contribute.py check
@@ -49,7 +60,12 @@ git diff
 cat examples/pacific-chlorophyll-2015-10.json
 ```
 
-`check` 离线运行，仍需人工核对原文、译文、隐私和使用权限。新文件在 `git status` 里标为 `??` 时，`git diff` 不显示其内容，用最后一行查看全文。真实经历只走本机授权。先把草稿和校验结果给本人看，确认公开文件、目标仓库和署名后再提交、推送或开 PR。详见[贡献指南](CONTRIBUTING.md)。
+检查自己的草稿时，把 `preview` 的参数换成自己的编号。新文件在 `git status` 里标为 `??` 时，`git diff` 不显示其内容。用 `cat contributions/pe-anchovies-1972.json` 这样的命令查看全文。
+
+### 从草稿到 PR
+
+1. **本人确认。** Agent 先展示来源、证据边界、变更全文、测试结果、公开署名和目标仓库。本人明确同意后，才可将确认过的文件提交到个人 Fork 的分支，向本项目 `main` [发起 PR](CONTRIBUTING.md#提交和维护者审核)。内容变动后重新确认。真实经历只走[本机分项授权](experiences/README.md)，不进 Git。
+2. **维护者审核。** `check` 离线检查格式、任务范围、引用字段和重复项。维护者另行核对原文、双语表述、隐私、许可和不确定性，决定退修或合并。合并提案仅收录到仓库，加入应用资料库需要另行审核。
 
 ## 快速启动
 
@@ -113,6 +129,16 @@ ENSO Action Commons is a fully open-source guide to help people respond to the f
 Climate science helps explain how El Niño shifts temperatures and rainfall around the world. People in different communities know how those shifts affect daily life, which signs matter, when there is still time to act and what works locally.
 
 **Everyone who lives through global change can also contribute to our understanding of it.** As people share firsthand accounts alongside scientific observations, we can trace thousands of ways a single global event reaches into daily life. Each account can help someone facing a similar choice decide how to act.
+
+## Contribute with your agent
+
+> Read AGENTS.md at https://github.com/0xmatchmaker/enso-action-commons, pick an open task, check the original source and draft one bilingual contribution. Run the checks and show me the evidence, limitations and changes. Wait for my confirmation before submitting a PR.
+
+Use **main** with Python 3.10+. The v0.2.1 archive predates these tools. Follow [AGENTS.md](AGENTS.md) or the [contribution Skill](skills/enso-contribute/SKILL.md). Run `python3 contribute.py tasks` to find a gap. Use `python3 contribute.py template pe-fisheries pe-anchovies-1972` as a starting point. Save the completed proposal to `contributions/<id>.json`. Run `python3 contribute.py check`, then `python3 contribute.py preview <id>` and the [tests](CONTRIBUTING.md#测试).
+
+The [chlorophyll example](examples/pacific-chlorophyll-2015-10.json) came from a first-time agent working in a clean clone. The [NASA maps](https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/) compare all of October 2014 with just the first 20 days of October 2015. That distinction matters when interpreting the difference. No test PR was opened.
+
+Keep personal accounts out of Git. The contributor confirms exactly what can be shared. A human maintainer checks the source, translation, scope, permission and limits before deciding whether to merge. Proposals stay separate from the live catalogue.
 
 ## English quick start
 
