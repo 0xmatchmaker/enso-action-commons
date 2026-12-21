@@ -8,14 +8,40 @@ import tempfile
 import zipfile
 from io import BytesIO
 
-from server import package
 from commons import ROOT, VERSION
+
+ARCHIVE = ROOT / "releases" / f"enso-watch-{VERSION}.zip"
+# Only these public files belong in the downloadable Skill.
+SKILL_FILES = (
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "assets/draft.json",
+    "examples/brief.md",
+    "references/permissions.md",
+    "scripts/enso.py",
+)
+
+
+def package():
+    base = ROOT / "skills" / "enso-watch"
+    out = BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in SKILL_FILES:
+            path = base / name
+            if path.is_symlink() or not path.resolve().is_relative_to(base.resolve()):
+                raise ValueError(f"Invalid release file: {name}")
+            z.writestr(
+                zipfile.ZipInfo("enso-watch/" + name),
+                path.read_bytes(),
+                compress_type=zipfile.ZIP_DEFLATED,
+            )
+    return out.getvalue()
 
 
 def build():
-    folder = ROOT / "releases"
-    folder.mkdir(exist_ok=True)
-    path = folder / ("enso-watch-" + VERSION + ".zip")
+    ARCHIVE.parent.mkdir(exist_ok=True)
+    path = ARCHIVE
     data = package()
     path.write_bytes(data)
     checksum = hashlib.sha256(data).hexdigest()

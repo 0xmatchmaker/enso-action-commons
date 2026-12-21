@@ -1,47 +1,76 @@
 # ENSO Action Commons
 
-全球厄尔尼诺个体行动网络 · v0.2.0
+**全球厄尔尼诺个体行动网络 · v0.2.1**　[English quick start](#english-quick-start)
 
-让个人 Agent 根据公开资料比较变化，把原始出处、适用范围和未知项交给你。网页提供地球视图、地区核查和亲历者投稿。所有重大决定由人作出。
+在地球上回看两次厄尔尼诺，查证所在地区的观测与官方通告，再把需要持续复查的事项交给个人 Agent。每条资料可回查来源和版本，缺少本地观测时会明确提示。
 
-[下载 enso-watch / Download Skill](https://github.com/0xmatchmaker/enso-action-commons/raw/refs/heads/main/releases/enso-watch-0.2.0.zip) · [SHA-256](releases/enso-watch-0.2.0.zip.sha256) · [需求原文](docs/产品需求报告-全球厄尔尼诺灾难经验网络.md) · [验收记录](docs/acceptance.md)
+[版本说明](https://github.com/0xmatchmaker/enso-action-commons/releases/tag/v0.2.1) · [下载完整项目](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.1.zip) · [下载 enso-watch Skill](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip) · [SHA-256](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip.sha256)
 
-![地球与个人委托入口](docs/preview.png)
+![全球海温距平、历史回放与个人委托入口](docs/preview.png)
 
-## 本地试用
+## 快速启动
 
-需要 Python 3.10 或以上。在仓库根目录运行以下命令。
+首次试用请下载完整项目。需要 Python 3.10 或以上，浏览器和命令行客户端共用本地服务。使用 Git 可直接运行以下命令。
 
 ```sh
+git clone --depth 1 --branch v0.2.1 https://github.com/0xmatchmaker/enso-action-commons.git
+cd enso-action-commons
 python3 server.py
 ```
 
-打开 [中文首页](http://127.0.0.1:8000/app/) 或 [English](http://127.0.0.1:8000/app/en.html)。程序只绑定回环地址。使用完整服务才能访问资料接口、投稿和下载。可用 `--port 8080` 改端口，并相应设置客户端的 `ENSO_URL`。
+如果已经解压源码，在项目根目录运行最后一行即可。保持终端开启，打开 [中文首页](http://127.0.0.1:8000/app/) 或 [English](http://127.0.0.1:8000/app/en.html)。服务只监听本机。可用 `--port 8080` 更改端口，命令行客户端相应设置 `ENSO_URL=http://127.0.0.1:8080`。
 
-1. 在地球上切换 1997–98 与 2026，拖动旋转或用方向键，点击圆点查看地区来源。
-2. 在地区资料中点「刷新公开来源」可联网核查香港天文台观测、预报、警告和 NOAA 周指数。无网络时仍可使用仓库快照。若 Python 缺少系统证书，可在该环境安装 certifi。
-3. 试问「关注香港降雨，周五接孩子前提醒我」。确认地区、指标和截止时间后才开启复查。再试武汉，观察本地资料不足时的表现。
-4. 「我的 Agent」能暂停、恢复、取消。网页每次只保存一个委托，关闭页面后停止，重新打开时未到期的授权仍有效。通知仅在页面内出现。
-5. 从首页输入「我在武汉经历过一次洪水，帮我整理成经验」或进入亲历经验页。可以用「信号：…；行动：…」分段填写。逐项授权后再提交。本站是单机试点，审核人通过本机命令审核。请用合成内容试用。详见[治理说明](CONTRIBUTING.md)。
+## 试用三条路径
 
-### For personal Agents
+| 想了解什么 | 试一试 |
+| --- | --- |
+| 两次事件有哪些异同？ | 拖动地球或用方向键旋转。切换 1997–98 与 2026，播放海温变化，进入「历史对照」查看 Niño 3.4 周序列和历史影响。 |
+| 本地有什么变化？ | 在「地区资料」选香港，点「刷新公开来源」。回首页输入「关注香港降雨，周五接孩子前提醒我」。再查武汉，比较缺测时的简报。 |
+| 怎样贡献经历？ | 在首页输入「我在武汉经历过一次洪水，帮我整理成经验」。检查草稿，逐项选择公开、翻译和转述权限。请用合成内容试用[本机审核与撤回](CONTRIBUTING.md)。 |
 
-Run `python3 server.py` from the checkout. Open the [English app](http://127.0.0.1:8000/app/en.html). Select **Agent Skill** for a ZIP, permissions and compatibility. The browser uses local rules. A model-capable host may invoke the Python Skill to interpret additional context. No model key or cloud account is required.
+<details>
+<summary>查看个人简报和历史对照截图</summary>
+
+![香港降雨个人简报示例，含观测时段、来源和授权复查入口](docs/brief.png)
+
+![1997 年和 2026 年的海温距平对照及历史时间线](docs/compare.png)
+
+</details>
+
+## 安装 enso-watch
+
+**v0.2.1 将网页与 GitHub 的下载统一为同一个固定版本包。** 本机服务发送前会比对 SHA-256。Skill ZIP 只含客户端和说明，使用时仍需运行项目服务。已有源码的用户可以直接在另一个终端试用。
 
 ```sh
-python3 skills/enso-watch/scripts/enso.py brief --region "Hong Kong" --lang en
-python3 skills/enso-watch/scripts/enso.py history --region world --lang zh
+python3 skills/enso-watch/scripts/enso.py brief --region 香港 --layer rain --lang zh
+python3 skills/enso-watch/scripts/enso.py history --region world --lang en
 python3 skills/enso-watch/scripts/enso.py lookup --id cpc-diagnosis
 ```
 
-To pin, upgrade or roll back, supply the desired verified archive, its trusted checksum and a user-selected skill directory. On a POSIX host this switches one symlink. A previous unmanaged installation is left intact. Pause your watch first.
+在 macOS 或 Linux 上，可在仓库根目录用以下命令校验并安装。把 `.local/skills` 换成宿主的技能目录。升级或回退前先暂停关注，再指定目标版本的 ZIP 和对应校验值。仓库保留了 [v0.2.0 包及校验文件](releases/)。
 
 ```sh
-python3 skill_release.py --install .local/skills --archive releases/enso-watch-0.2.0.zip --sha256 2a7fd0fcea1278b6d67450a9bb59995bacfabe85dc3e9879ae4775dc8e0535eb
+python3 skill_release.py --install .local/skills \
+  --archive releases/enso-watch-0.2.1.zip \
+  --sha256 5b7850a656ac2c410079182f41b187cd5806decf8e72a5ec00bd301e3e52b93c
 ```
 
-[Skill 使用示例 / Watch examples](skills/enso-watch/examples/brief.md) · [API](contracts/README.md) · [Data and credits](docs/sources.md) · [Roadmap](ROADMAP.md)
+## 数据与授权
 
-## 边界
+- **资料范围**　全球海温距平覆盖 12 个固定日期，其他图层仅展示有来源的地区记录。联网刷新可查询香港天文台观测、预报、警告及 NOAA 周指数。断网可查快照。若 Python 缺少系统证书，可安装 `certifi`。
+- **持续关注**　网页按本机规则整理简报。确认频率、截止时间并授权后才复查。每次保存一个委托，关闭页面后停止，重开时未到期的授权仍有效。命令行调度需保持前台运行。两端都可暂停、恢复或取消。
+- **隐私与判断**　个人安排留在本机。示例均为合成内容，投稿审核与撤回限本机。程序不会自动发帖、付款、联系他人或修改行程。简报不能替代当地官方预警。
 
-地球使用 12 个观测日的固定网格，地区资料覆盖不均。高等级行动只提供判断条件，个人简报不替代官方预警。程序不会自动对外发帖、联络他人、付款、订票、修改安排或撤离。没有遥测。代码采用 [MIT](LICENSE)。资料、图像和投稿遵守各自来源与授权。
+## English quick start
+
+[Download the full project](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.1.zip), extract it and run `python3 server.py` from the project root with Python 3.10+. Open the [English app](http://127.0.0.1:8000/app/en.html). No cloud account or model key is required.
+
+Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong Kong rainfall before school pickup on Friday.” Review the sources and gaps before authorizing checks. The browser uses local rules and checks only while open. The Python client needs a running foreground process. Local briefs cannot replace official warnings.
+
+[Download enso-watch](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip) and verify its [SHA-256](releases/enso-watch-0.2.1.zip.sha256). The Skill requires the local service. See the [installation guide](skills/enso-watch/README.md), [examples](skills/enso-watch/examples/brief.md) and [API](contracts/README.md).
+
+## 项目文档
+
+[需求原文](docs/产品需求报告-全球厄尔尼诺灾难经验网络.md) · [18 项 MVP 验收](docs/acceptance.md) · [资料来源](docs/sources.md) · [贡献与测试](CONTRIBUTING.md) · [路线图](ROADMAP.md)
+
+代码使用 [MIT 许可证](LICENSE)。资料、图像与投稿遵守各自来源和授权。

@@ -14,7 +14,7 @@ DB = Path(
     os.environ.get("ENSO_DB", Path.home() / ".enso-commons" / "community.sqlite3")
 )
 RETRIEVED = "2026-12-21T10:23:00Z"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 FEEDBACK = "https://github.com/0xmatchmaker/enso-action-commons/issues/new"
 LAYERS = ("sea", "land", "rain", "water", "eco", "impact")
 FIELDS = (

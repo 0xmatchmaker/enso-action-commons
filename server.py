@@ -3,34 +3,15 @@
 import argparse
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from io import BytesIO
 import json
 import mimetypes
 import os
 from urllib.parse import parse_qsl, unquote, urlsplit
-import zipfile
+import re
 
 import commons as c
 from connectors.public import refresh
-
-
-def package():
-    base = c.ROOT / "skills" / "enso-watch"
-    out = BytesIO()
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for path in sorted(base.rglob("*")):
-            if (
-                path.is_file()
-                and not path.is_symlink()
-                and (path.suffix in (".py", ".md", ".json") or path == base / "LICENSE")
-            ):
-                key = "enso-watch/" + path.relative_to(base).as_posix()
-                z.writestr(
-                    zipfile.ZipInfo(key),
-                    path.read_bytes(),
-                    compress_type=zipfile.ZIP_DEFLATED,
-                )
-    return out.getvalue()
+from skill_release import ARCHIVE
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -88,16 +69,24 @@ class Handler(BaseHTTPRequestHandler):
                     result = c.story(db, path[5:], p)
                 return self.respond(result)
             raise PermissionError()
-        if path == "/api/skill":
-            return self.respond(
-                dict(
-                    version=c.VERSION,
-                    sha256=hashlib.sha256(package()).hexdigest(),
-                    url="/enso-watch-" + c.VERSION + ".zip",
+        if path == "/api/skill" or re.fullmatch(
+            r"/enso-watch-[0-9]+\.[0-9]+\.[0-9]+\.zip", path
+        ):
+            # Serve the frozen release, including pinned older downloads.
+            archive = ARCHIVE if path == "/api/skill" else ARCHIVE.with_name(path[1:])
+            try:
+                data = archive.read_bytes()
+                digest = hashlib.sha256(data).hexdigest()
+                checksum = archive.with_suffix(".zip.sha256").read_text().strip()
+            except OSError:
+                return self.respond({"error": "release unavailable"}, 404)
+            if checksum != f"{digest}  {archive.name}":
+                return self.respond({"error": "release checksum mismatch"}, 503)
+            if path == "/api/skill":
+                return self.respond(
+                    dict(version=c.VERSION, sha256=digest, url="/" + archive.name)
                 )
-            )
-        if path == "/enso-watch-" + c.VERSION + ".zip":
-            return self.respond(package(), mime="application/zip")
+            return self.respond(data, mime="application/zip")
         if path.startswith("/api/"):
             with c.connection() as db:
                 result = c.query(

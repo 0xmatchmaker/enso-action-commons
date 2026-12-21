@@ -20,9 +20,10 @@ python3 server.py --review reject STORY_ID
 
 ## 测试
 
+每次发布先同步 `commons.py`、技能的 `SKILL.md` 和说明中的版本，再运行 `python3 skill_release.py` 生成新版本的 ZIP 与 SHA-256，保留旧版供回退。打包清单见 `skill_release.py` 的 `SKILL_FILES`。本机网页按版本提供发布包，校验失败时拒绝下载。更新 README 的版本链接和校验值后运行测试。
+
 ```sh
 python3 -m unittest discover -s tests -v
-python3 skill_release.py
 ```
 
 浏览器测试使用 Chrome 和临时隔离库。第一终端在仓库根目录运行以下命令。

@@ -220,15 +220,12 @@ class Acceptance(unittest.TestCase):
         )
 
     def test_pin_upgrade_rollback(self):
-        from skill_release import activate
-        from server import package
+        from skill_release import ARCHIVE, activate
 
         directory = self.tmp / "host"
         versions = []
-        for data in [package(), package() + b"test-marker"]:
-            digest = hashlib.sha256(data).hexdigest()
-            archive = self.tmp / (digest + ".zip")
-            archive.write_bytes(data)
+        for archive in (ARCHIVE.with_name("enso-watch-0.2.0.zip"), ARCHIVE):
+            digest = archive.with_suffix(".zip.sha256").read_text().split()[0]
             link = activate(directory, archive, digest)
             self.assertEqual(link.resolve().name, digest)
             versions.append((archive, digest))
@@ -237,7 +234,38 @@ class Acceptance(unittest.TestCase):
         )
         link = activate(directory, *versions[0])
         self.assertEqual(link.resolve().name, versions[0][1])
-        self.assertTrue((link / "SKILL.md").exists())
+        self.assertIn('version: "0.2.0"', (link / "SKILL.md").read_text())
+
+    def test_published_skill(self):
+        from skill_release import ARCHIVE, SKILL_FILES
+
+        self.serve()
+        meta = json.load(urlopen(self.url + "/api/skill"))
+        self.assertEqual(meta["version"], c.VERSION)
+        self.assertEqual(meta["url"], "/" + ARCHIVE.name)
+        with zipfile.ZipFile(ARCHIVE) as z:
+            self.assertEqual(
+                z.namelist(), ["enso-watch/" + name for name in SKILL_FILES]
+            )
+            for name in z.namelist():
+                self.assertEqual(z.read(name), (c.ROOT / "skills" / name).read_bytes())
+            self.assertIn(
+                f'version: "{c.VERSION}"', z.read("enso-watch/SKILL.md").decode()
+            )
+        for archive in (ARCHIVE.with_name("enso-watch-0.2.0.zip"), ARCHIVE):
+            self.assertEqual(
+                urlopen(self.url + "/" + archive.name).read(), archive.read_bytes()
+            )
+        bad = self.tmp / ARCHIVE.name
+        bad.write_bytes(b"broken")
+        bad.with_suffix(".zip.sha256").write_bytes(
+            ARCHIVE.with_suffix(".zip.sha256").read_bytes()
+        )
+        with patch("server.ARCHIVE", bad):
+            for path in ("/api/skill", meta["url"]):
+                with self.assertRaises(HTTPError) as exc:
+                    urlopen(self.url + path)
+                self.assertEqual(exc.exception.code, 503)
 
     def test_limit_publication(self):
         key = self.seed(permanent=False)

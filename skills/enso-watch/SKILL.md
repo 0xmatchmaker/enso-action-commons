@@ -4,7 +4,7 @@ description: Read current and historical ENSO records, compare local observation
 license: MIT
 compatibility: Python 3.10+ with a running ENSO Action Commons v0.2 service on loopback
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   author: ENSO Action Commons contributors
 ---
 
