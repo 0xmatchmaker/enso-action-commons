@@ -1,16 +1,56 @@
-[
-  {"id":"noaa-cpc-enso","name":"NOAA CPC ENSO Diagnostic Discussion","type":"官方诊断","url":"https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml","published_at":"2026-12-10","accessed_at":"2026-12-21","license_note":"请遵守 NOAA 数据与页面使用说明"},
-  {"id":"noaa-ncei-global-202611","name":"NOAA NCEI Global Climate Monthly Report 2026-11","type":"官方观测汇总","url":"https://www.ncei.noaa.gov/access/monitoring/monthly-report/global/202611","published_at":"2026-12-09","accessed_at":"2026-12-21","license_note":"请遵守 NOAA 数据与页面使用说明"},
-  {"id":"hko-202611","name":"香港天文台 2026 年 11 月天气月报","type":"官方观测","url":"https://www.hko.gov.hk/en/wxinfo/pastwx/mws2026/mws202611.htm","published_at":"2026-12-01","accessed_at":"2026-12-21","license_note":"请遵守香港天文台页面使用说明"},
-  {"id":"wen-2015","name":"Wen et al. (2015)","type":"研究论文","url":"https://doi.org/10.1007/s00382-015-2605-2","published_at":"2015","accessed_at":"2026-12-21"},
-  {"id":"wen-2020","name":"Wen et al. (2020)","type":"研究论文","url":"https://doi.org/10.1002/joc.6964","published_at":"2020","accessed_at":"2026-12-21"},
-  {"id":"kim-2016","name":"Kim et al. (2016)","type":"研究论文","url":"https://doi.org/10.1007/s00382-016-3473-0","published_at":"2016","accessed_at":"2026-12-21"},
-  {"id":"zhang-2020","name":"Zhang et al. (2020)","type":"研究论文","url":"https://doi.org/10.3389/feart.2020.595548","published_at":"2020","accessed_at":"2026-12-21"},
-  {"id":"jiang-2021","name":"Jiang et al. (2021)","type":"研究论文","url":"https://doi.org/10.3390/atmos12020140","published_at":"2021","accessed_at":"2026-12-21"},
-  {"id":"feng-2014","name":"Feng et al. (2014)","type":"研究论文","url":"https://doi.org/10.1175/JCLI-D-13-00015.1","published_at":"2014","accessed_at":"2026-12-21"},
-  {"id":"chou-2009","name":"Chou et al. (2009)","type":"研究论文","url":"https://doi.org/10.1175/2008JCLI2649.1","published_at":"2009","accessed_at":"2026-12-21"},
-  {"id":"wang-2021","name":"Wang et al. (2021)","type":"研究论文","url":"https://doi.org/10.1175/JCLI-D-20-0747.1","published_at":"2021","accessed_at":"2026-12-21"},
-  {"id":"el-nino-atlas","name":"El Niño Atlas（参考项目）","type":"开源项目参考","url":"https://github.com/AlKhourdajie/El_Nino_Atlas","accessed_at":"2026-12-21","license_note":"待逐项核对代码与数据许可后再整合"},
-  {"id":"ensowatch","name":"ENSOwatch（参考项目）","type":"开源项目参考","url":"https://github.com/Kripankc/el-nino-drought-agent","accessed_at":"2026-12-21","license_note":"待逐项核对代码与数据许可后再整合"},
-  {"id":"barkley-el-nino","name":"Barkley El Niño（参考项目）","type":"开源项目参考","url":"https://github.com/mmwangONC/barkley-el-nino","accessed_at":"2026-12-21","license_note":"待逐项核对代码与数据许可后再整合"}
-]
+{
+  "cpc": {
+    "name": "NOAA CPC · ENSO Diagnostic Discussion",
+    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_disc_dec2026/ensodisc.shtml",
+    "published": "2026-12-10",
+    "cadence": "monthly"
+  },
+  "weekly": {
+    "name": "NOAA CPC · Weekly SST",
+    "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
+    "published": null,
+    "cadence": "weekly"
+  },
+  "hko": {
+    "name": "香港天文台 · Hong Kong Observatory",
+    "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2026/mws202611.htm",
+    "published": "2026-12-02",
+    "cadence": "monthly"
+  },
+  "archive": {
+    "name": "NOAA CPC · 1997/98 ENSO",
+    "url": "https://www.cpc.ncep.noaa.gov/products/assessments/assess_97/enso.html",
+    "published": null,
+    "cadence": "archive"
+  },
+  "nasa": {
+    "name": "NASA · El Niño",
+    "url": "https://science.nasa.gov/earth/explore/el-nino/",
+    "published": null,
+    "cadence": "archive"
+  },
+  "live": {
+    "name": "Hong Kong Observatory · Weather",
+    "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en",
+    "published": null,
+    "cadence": "manual"
+  },
+  "outlook": {
+    "name": "Hong Kong Observatory · Forecast",
+    "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=en",
+    "published": null,
+    "cadence": "manual"
+  },
+  "warning": {
+    "name": "Hong Kong Observatory · Warnings",
+    "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warningInfo&lang=en",
+    "published": null,
+    "cadence": "manual"
+  },
+  "sample": {
+    "name": "ENSO Action Commons · Synthetic examples",
+    "url": "https://github.com/0xmatchmaker/enso-action-commons/blob/main/data/examples.json",
+    "published": "2026-12-21",
+    "cadence": "example"
+  }
+}

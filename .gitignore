@@ -3,3 +3,11 @@ __pycache__/
 .env
 .venv/
 node_modules/
+
+.review/
+.local/
+*.sqlite*
+*.db
+*.db-*
+.enso-commons/
+.enso-watch/

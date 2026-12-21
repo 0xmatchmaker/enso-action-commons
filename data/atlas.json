@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cpc-diagnosis",
+    "region": "world",
+    "type": "observed",
+    "layer": "sea",
+    "coverage": "2026-11",
+    "source": "cpc",
+    "zh": "厄尔尼诺持续。赤道太平洋东部进一步升温，印度尼西亚附近对流受抑制。",
+    "en": "El Niño persists. The eastern equatorial Pacific warmed further, with convection suppressed near Indonesia.",
+    "unit": "°C",
+    "basis": "CPC ENSO",
+    "expires": "2027-01-14T00:00:00Z"
+  },
+  {
+    "id": "cpc-outlook",
+    "region": "world",
+    "type": "forecast",
+    "layer": "sea",
+    "coverage": "2027-01/2027-03",
+    "source": "cpc",
+    "zh": "CPC 预计强至极强厄尔尼诺很可能持续至 2027 年一季度，春季可能减弱。",
+    "en": "CPC expects a strong to very strong El Niño into Jan–Mar 2027, with possible weakening in boreal spring.",
+    "unit": "—",
+    "basis": "CPC ENSO",
+    "expires": "2027-01-14T00:00:00Z"
+  },
+  {
+    "id": "pacific-rain",
+    "region": "pacific",
+    "type": "observed",
+    "layer": "rain",
+    "coverage": "2026-11",
+    "source": "cpc",
+    "zh": "中东太平洋对流和降水偏强。",
+    "en": "Convection and rainfall were elevated in the central and eastern Pacific.",
+    "unit": "—",
+    "basis": "CPC ENSO"
+  },
+  {
+    "id": "indonesia-clouds",
+    "region": "id",
+    "type": "observed",
+    "layer": "rain",
+    "coverage": "2026-11",
+    "source": "cpc",
+    "zh": "印度尼西亚一带对流偏弱。这里没有城市尺度的雨量。",
+    "en": "Convection was suppressed near Indonesia. City rainfall is unavailable.",
+    "unit": "—",
+    "basis": "CPC ENSO"
+  },
+  {
+    "id": "hk-rain",
+    "region": "hk",
+    "type": "observed",
+    "layer": "rain",
+    "coverage": "2026-11",
+    "source": "hko",
+    "zh": "香港 11 月录得 69.2 毫米降雨，同期常年值为 39.3 毫米。",
+    "en": "November rainfall was 69.2 mm in Hong Kong against a November normal of 39.3 mm.",
+    "unit": "mm",
+    "basis": "1991–2020",
+    "value": 69.2
+  },
+  {
+    "id": "hk-temp",
+    "region": "hk",
+    "type": "observed",
+    "layer": "land",
+    "coverage": "2026-11",
+    "source": "hko",
+    "zh": "香港 11 月平均气温为 23.3°C，高于同期常年值 1.1°C。",
+    "en": "The November mean air temperature was 23.3°C, 1.1°C above normal.",
+    "unit": "°C",
+    "basis": "1991–2020",
+    "value": 23.3
+  }
+]

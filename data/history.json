@@ -1,0 +1,74 @@
+[
+  {
+    "id": "onset-97",
+    "region": "pacific",
+    "type": "research",
+    "layer": "sea",
+    "coverage": "1997-03/1997-05",
+    "source": "archive",
+    "zh": "3 月迅速发展，5 月已出现强厄尔尼诺特征。",
+    "en": "Rapid development began in March, with strong El Niño conditions by May.",
+    "unit": "—",
+    "basis": "—"
+  },
+  {
+    "id": "drought-97",
+    "region": "id",
+    "type": "research",
+    "layer": "water",
+    "coverage": "1997-06/1997-12",
+    "source": "archive",
+    "zh": "印度尼西亚及西太平洋部分地区降水不足，出现干旱。",
+    "en": "Rainfall deficits and drought affected Indonesia and the western tropical Pacific.",
+    "unit": "—",
+    "basis": "—"
+  },
+  {
+    "id": "fires-97",
+    "region": "id",
+    "type": "research",
+    "layer": "eco",
+    "coverage": "1997/1998",
+    "source": "nasa",
+    "zh": "印度尼西亚的火灾与烟霾波及周边，空气污染带来健康负担。",
+    "en": "Fires and haze in Indonesia affected air quality across the region.",
+    "unit": "—",
+    "basis": "—"
+  },
+  {
+    "id": "floods-97",
+    "region": "ea",
+    "type": "research",
+    "layer": "water",
+    "coverage": "1997-10/1997-12",
+    "source": "archive",
+    "zh": "赤道东非部分地区发生强降水和洪涝。",
+    "en": "Heavy rainfall and flooding affected parts of equatorial East Africa.",
+    "unit": "—",
+    "basis": "—"
+  },
+  {
+    "id": "canal-98",
+    "region": "pa",
+    "type": "research",
+    "layer": "impact",
+    "coverage": "1998",
+    "source": "nasa",
+    "zh": "降雨偏少导致巴拿马运河水位下降，部分大型船舶通行受限。",
+    "en": "Low rainfall reduced canal water levels, restricting passage for some large ships.",
+    "unit": "—",
+    "basis": "—"
+  },
+  {
+    "id": "transition-98",
+    "region": "pacific",
+    "type": "research",
+    "layer": "sea",
+    "coverage": "1998-05/1998-07",
+    "source": "weekly",
+    "zh": "5 月 27 日当周 Niño 3.4 海温距平降至 0.0°C，7 月 15 日当周为 −1.3°C。",
+    "en": "The weekly Niño 3.4 anomaly reached 0.0°C on May 27 and −1.3°C on July 15.",
+    "unit": "°C",
+    "basis": "1991–2020"
+  }
+]

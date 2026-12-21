@@ -1,59 +1,47 @@
 # ENSO Action Commons
 
-**全球厄尔尼诺个体行动网络** 是一个完全开源的个人 Agent 行动网络首版。
+全球厄尔尼诺个体行动网络 · v0.2.0
 
-它把公开的 ENSO 观测、区域资料、历史研究和授权经验放在同一套版本化记录中，让个人 Agent 帮助用户理解变化、追踪更新并准备下一步。网页、地图和 GitHub 用于公共资料、贡献和核查。重大行动仍由人类决定。
+让个人 Agent 根据公开资料比较变化，把原始出处、适用范围和未知项交给你。网页提供地球视图、地区核查和亲历者投稿。所有重大决定由人作出。
 
-## 当前版本
+[下载 enso-watch / Download Skill](https://github.com/0xmatchmaker/enso-action-commons/raw/refs/heads/main/releases/enso-watch-0.2.0.zip) · [SHA-256](releases/enso-watch-0.2.0.zip.sha256) · [需求原文](docs/产品需求报告-全球厄尔尼诺灾难经验网络.md) · [验收记录](docs/acceptance.md)
 
-仓库现在包含一个可本地运行的 MVP：
+![地球与个人委托入口](docs/preview.png)
 
-- 中文个人 Agent 行动驾驶舱，支持香港、武汉、上海和东京观察点
-- 中英文关键界面切换
-- 独立英文公共资料入口 `app/en.html`
-- 全球、区域、历史与经验、变化、回查五种公共资料查询
-- 记录编号、版本、覆盖期、新鲜度和来源链接
-- 亲历经验本地草稿流程，默认不上传、不提交
-- 权限状态和外部动作边界展示
-- 首个 `enso-watch` Skill 规范、公共资料 JSON Schema 和合成测试样例
+## 本地试用
 
-数据是可审阅的静态快照。当前页面不连接实时预警服务，也不执行购票、付款、改日历、联系他人、公开经验、迁移或撤离等外部动作。
+需要 Python 3.10 或以上。在仓库根目录运行以下命令。
 
-## 本地运行
-
-需要 Python 3。在仓库根目录运行：
-
-```bash
-python3 -m http.server 8000
+```sh
+python3 server.py
 ```
 
-打开 <http://localhost:8000/app/>。页面会从 `data/` 读取静态资料。直接双击 HTML 文件会因为浏览器的文件权限限制而无法加载 JSON。
+打开 [中文首页](http://127.0.0.1:8000/app/) 或 [English](http://127.0.0.1:8000/app/en.html)。程序只绑定回环地址。使用完整服务才能访问资料接口、投稿和下载。可用 `--port 8080` 改端口，并相应设置客户端的 `ENSO_URL`。
 
-## 目录
+1. 在地球上切换 1997–98 与 2026，拖动旋转或用方向键，点击圆点查看地区来源。
+2. 在地区资料中点「刷新公开来源」可联网核查香港天文台观测、预报、警告和 NOAA 周指数。无网络时仍可使用仓库快照。若 Python 缺少系统证书，可在该环境安装 certifi。
+3. 试问「关注香港降雨，周五接孩子前提醒我」。确认地区、指标和截止时间后才开启复查。再试武汉，观察本地资料不足时的表现。
+4. 「我的 Agent」能暂停、恢复、取消。网页每次只保存一个委托，关闭页面后停止，重新打开时未到期的授权仍有效。通知仅在页面内出现。
+5. 从首页输入「我在武汉经历过一次洪水，帮我整理成经验」或进入亲历经验页。可以用「信号：…；行动：…」分段填写。逐项授权后再提交。本站是单机试点，审核人通过本机命令审核。请用合成内容试用。详见[治理说明](CONTRIBUTING.md)。
 
-```text
-app/                       个人 Agent 行动网络演示页
-contracts/                 公共资料记录契约
-data/                      版本化观测、来源、变化和合成经验样例
-docs/                      产品需求报告
-skills/enso-watch/         首个 Skill 说明与权限边界
-tests/                     无依赖的静态验收脚本
+### For personal Agents
+
+Run `python3 server.py` from the checkout. Open the [English app](http://127.0.0.1:8000/app/en.html). Select **Agent Skill** for a ZIP, permissions and compatibility. The browser uses local rules. A model-capable host may invoke the Python Skill to interpret additional context. No model key or cloud account is required.
+
+```sh
+python3 skills/enso-watch/scripts/enso.py brief --region "Hong Kong" --lang en
+python3 skills/enso-watch/scripts/enso.py history --region world --lang zh
+python3 skills/enso-watch/scripts/enso.py lookup --id cpc-diagnosis
 ```
 
-## 公共资料约束
+To pin, upgrade or roll back, supply the desired verified archive, its trusted checksum and a user-selected skill directory. On a POSIX host this switches one symlink. A previous unmanaged installation is left intact. Pause your watch first.
 
-每条记录保留稳定 ID、状态、来源、版本、覆盖期和新鲜度。缺测、过期、撤回、冲突和来源失败不能被静默补写。全球 ENSO 指数、历史相似度和单条亲历经验不能单独触发迁移建议。
-
-## 亲历经验与隐私
-
-经验草稿只保存在浏览器本地。公开投稿前需要分别确认准确性、匿名展示、翻译、Agent 读取和再分发授权。真实经验不能写入不可撤回的 Git 历史。已被他人复制的公开内容也不能承诺完全收回。
-
-## 测试
-
-```bash
-python3 tests/test_static_site.py
+```sh
+python3 skill_release.py --install .local/skills --archive releases/enso-watch-0.2.0.zip --sha256 2a7fd0fcea1278b6d67450a9bb59995bacfabe85dc3e9879ae4775dc8e0535eb
 ```
 
-## 贡献
+[Skill 使用示例 / Watch examples](skills/enso-watch/examples/brief.md) · [API](contracts/README.md) · [Data and credits](docs/sources.md) · [Roadmap](ROADMAP.md)
 
-请先阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)、[`skills/enso-watch/SKILL.md`](skills/enso-watch/SKILL.md) 和 [`contracts/public-data.schema.json`](contracts/public-data.schema.json)。代码采用 [MIT License](LICENSE)。外部数据仍受各自许可、引用要求和使用条款约束。
+## 边界
+
+地球使用 12 个观测日的固定网格，地区资料覆盖不均。高等级行动只提供判断条件，个人简报不替代官方预警。程序不会自动对外发帖、联络他人、付款、订票、修改安排或撤离。没有遥测。代码采用 [MIT](LICENSE)。资料、图像和投稿遵守各自来源与授权。

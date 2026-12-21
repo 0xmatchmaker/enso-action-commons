@@ -1,49 +1,41 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ENSO Action Commons 的个人 Agent 行动网络首版演示">
-  <title>ENSO Action Commons · 个人 Agent 行动网络</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">E</span><div><strong id="brand-title">厄尔尼诺行动网络</strong><small id="brand-subtitle">个人 Agent 行动台</small></div></div>
-      <div class="profile-card">
-        <div class="profile-label" data-i18n="myLocation">我的观察点</div>
-        <select id="location" aria-label="选择我的观察点">
-          <option value="香港">香港</option><option value="武汉">武汉</option><option value="上海">上海</option><option value="东京">东京</option>
-        </select>
-        <p id="location-note">沿海、湿热与暴雨出行风险</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07101d" />
+    <title>ENSO Action Commons · 全球厄尔尼诺个体行动网络</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header><div class="wrap" id="header"></div></header>
+    <main>
+      <div class="wrap" id="home">
+        <section class="stage">
+          <div id="intro"></div>
+          <div id="atlas">
+            <div class="orbit">
+              <div id="earth">
+                <canvas width="760" height="760" tabindex="0"></canvas>
+                <div class="pins"></div>
+              </div>
+            </div>
+            <div id="layers"></div>
+            <div id="tools"></div>
+            <div id="legend"></div>
+          </div>
+        </section>
+        <section id="timeline"></section>
       </div>
-      <nav aria-label="主导航">
-        <a class="nav-item active" href="#cockpit"><span>⌂</span><span data-i18n="navCockpit">驾驶舱</span></a>
-        <a class="nav-item" href="#scenarios"><span>◌</span><span data-i18n="navScenarios">推演路径</span></a>
-        <a class="nav-item" href="#actions"><span>✓</span><span data-i18n="navActions">行动清单</span></a>
-        <a class="nav-item" href="#public-data"><span>⌁</span><span data-i18n="navData">公共资料</span></a>
-        <a class="nav-item" href="#experience"><span>✎</span><span data-i18n="navExperience">经验草稿</span></a>
-      </nav>
-      <div class="side-footer"><div class="mini-status"><i></i><span id="snapshot-status">资料快照正常</span></div><p><span data-i18n="lastUpdated">上次整理</span><br><b>2026.12.21</b></p></div>
-    </aside>
-    <main class="main" id="cockpit">
-      <header class="topbar"><div><p class="kicker" id="kicker">ENSO ACTION COMMONS · 个人 Agent 行动网络</p><h1 id="page-title">先知道，再行动。</h1><p class="page-intro" id="page-intro">公共资料保持可核查，个人决定保留在你手中。</p></div><div class="topbar-right"><span class="update-dot"><i></i><span id="loaded-count">资料加载中</span></span><button class="ghost-button" id="language-toggle" type="button">English</button><button class="ghost-button" id="reset-progress" type="button">重置准备度</button></div></header>
-      <section class="action-window" aria-label="行动窗口"><div class="window-icon">!</div><div><span class="eyebrow" data-i18n="weeklyWindow">本周行动窗口</span><h2 id="window-title">用 15 分钟，把不确定性变成准备度</h2><p id="window-copy">当前资料支持“继续观察”，也足以让你完成几项低成本准备。先做一件与自己直接相关的事。</p></div><div class="window-progress"><strong id="progress-percent">0%</strong><span id="progress-label">准备度</span><div class="progress-track"><b id="progress-bar"></b></div></div></section>
-      <section class="cockpit-grid">
-        <article class="panel situation" id="situation"><div class="panel-head"><div><span class="eyebrow">01 · <span data-i18n="currentSituation">当前态势</span></span><h2 id="situation-title">你现在需要知道什么</h2></div><span class="source-chip" id="diagnostic-label">官方诊断 · 2026-12-10</span></div><div class="situation-body"><div class="state-orb"><div class="orb-ring"><span>ENSO</span><strong>强</strong></div><small id="orb-caption">热带太平洋<br>海气状态</small></div><div class="situation-copy"><h3 id="situation-headline">强厄尔尼诺信号仍在，个人影响正在分化。</h3><p id="situation-copy">海气状态已经被官方诊断记录。你的本地降水、闷热和出行体验要继续看本地观测，不能由全球信号直接替代。</p><div class="signal-list"><div><b>已观测</b><span>热带太平洋信号显著</span></div><div><b class="amber">待观察</b><span>东亚大范围雨型尚未确认</span></div><div><b class="teal">可行动</b><span>先做通用的天气韧性准备</span></div></div></div></div><div class="metric-row"><div><span>我的位置</span><b id="location-metric">香港</b><small id="local-metric">11 月降雨高于常年 76%</small></div><div><span>当前关注</span><b>降雨 · 高温</b><small>个人暴露面</small></div><div><span>资料版本</span><b id="data-version">2026.12.21</b><small>记录可回查</small></div></div></article>
-        <article class="panel next-action"><div class="panel-head"><div><span class="eyebrow">02 · 下一步</span><h2>今天做一件事</h2></div><span class="pulse">现在</span></div><div class="focus-action"><span class="action-number">A1</span><div><h3>打开你所在地区的官方天气与灾害提醒</h3><p>把“我应该关注什么”变成手机上的具体入口。完成后，你会更早看到暴雨、高温和出行变化。</p><span class="basis">通用防灾准备 · 不依赖厄尔尼诺归因</span></div></div><button class="primary-button" data-action="a1" type="button">标记为已完成 <span>→</span></button><div class="next-foot"><span>预计 3 分钟</span><span>低成本 · 高复用</span></div></article>
+      <section class="wrap" id="content">
+        <div class="loading">正在加载观测资料 · Loading records…</div>
       </section>
-      <section class="panel scenario-panel" id="scenarios"><div class="panel-head"><div><span class="eyebrow">03 · 推演路径</span><h2>把全球信号翻译成你的下一步</h2></div><p class="panel-hint">推演是准备工具，不是事件预言</p></div><div class="scenario-tabs" role="tablist"><button class="scenario-tab active" data-scenario="rain" type="button">降雨波动</button><button class="scenario-tab" data-scenario="heat" type="button">湿热累积</button><button class="scenario-tab" data-scenario="uncertainty" type="button">信息不确定</button></div><div id="scenario-content"></div></section>
-      <section class="lower-grid"><article class="panel watch-panel"><div class="panel-head"><div><span class="eyebrow">04 · 观察仪表</span><h2>你要持续看什么</h2></div><a href="#public-data" class="text-link">查看公共资料 →</a></div><div class="watch-list"><div class="watch-row"><span class="watch-icon blue">◉</span><div><b>厄尔尼诺海气状态</b><small>热带太平洋 · NOAA CPC</small></div><strong class="status-pill observed">已观测</strong></div><div class="watch-row"><span class="watch-icon amber">≈</span><div><b>中国及东亚降水</b><small>大范围雨型仍需后续资料</small></div><strong class="status-pill wait">待观察</strong></div><div class="watch-row"><span class="watch-icon teal">⌁</span><div><b id="watch-location">香港</b><small>本地天气 · 官方预警优先</small></div><strong class="status-pill action">可行动</strong></div><div class="watch-row"><span class="watch-icon purple">↗</span><div><b>历史研究入口</b><small>只引用原始论文，不做自行归因</small></div><strong class="status-pill research">研究</strong></div></div></article><article class="panel exposure-panel"><div class="panel-head"><div><span class="eyebrow">05 · 我的暴露面</span><h2>你最想保护什么</h2></div></div><p class="exposure-intro">选择后，行动清单会优先显示与你相关的准备项。</p><div class="exposure-grid"><button class="exposure selected" data-exposure="出行" type="button"><span>↝</span>出行</button><button class="exposure" data-exposure="居住" type="button"><span>⌂</span>居住</button><button class="exposure" data-exposure="家人" type="button"><span>♡</span>家人</button><button class="exposure" data-exposure="饮食" type="button"><span>◒</span>饮食</button><button class="exposure" data-exposure="工作" type="button"><span>▣</span>工作</button><button class="exposure" data-exposure="健康" type="button"><span>＋</span>健康</button></div><div class="exposure-tip"><b>当前优先</b><span>出行 · 居住 · 家人</span></div></article></section>
-      <section class="panel actions-panel" id="actions"><div class="panel-head"><div><span class="eyebrow">06 · 行动队列</span><h2>把准备拆成可完成的小步</h2></div><span id="done-label">0 / 6 已完成</span></div><div class="action-columns"><div class="action-column"><h3><i class="today-dot"></i>今天 · 72 小时内</h3><div class="check-action"><input type="checkbox" id="a1"><label for="a1"><b>打开本地官方天气与灾害提醒</b><small>预计 3 分钟 · 出行</small></label></div><div class="check-action"><input type="checkbox" id="a2"><label for="a2"><b>检查手机电量、充电线和常用药</b><small>预计 5 分钟 · 家人 / 健康</small></label></div></div><div class="action-column"><h3><i class="week-dot"></i>本周 · 30 分钟内</h3><div class="check-action"><input type="checkbox" id="a3"><label for="a3"><b>找出一条暴雨或高温时的替代路线</b><small>预计 10 分钟 · 出行</small></label></div><div class="check-action"><input type="checkbox" id="a4"><label for="a4"><b>和家人约定一个联系与集合方式</b><small>预计 10 分钟 · 家人</small></label></div></div><div class="action-column"><h3><i class="month-dot"></i>本月 · 留出一次复盘</h3><div class="check-action"><input type="checkbox" id="a5"><label for="a5"><b>记录一次本地异常天气与实际影响</b><small>预计 5 分钟 · 观察</small></label></div><div class="check-action"><input type="checkbox" id="a6"><label for="a6"><b>更新家庭应急联系人与重要文件位置</b><small>预计 15 分钟 · 居住</small></label></div></div></div></section>
-      <section class="panel sources-panel" id="sources"><div class="panel-head"><div><span class="eyebrow">07 · 数据与来源</span><h2>每个判断都能回到出处</h2></div><span class="source-chip">公开资料快照</span></div><div id="source-list" class="source-list"></div><div class="boundary-note"><b>边界声明</b><span>本驾驶舱把研究、官方观测和个人准备放在一起，但不把一次天气事件直接归因于厄尔尼诺，也不输出自行编造的可信度分数。</span></div></section>
-      <section class="panel data-service-panel" id="public-data"><div class="panel-head"><div><span class="eyebrow">08 · 公共资料服务</span><h2>查询同一份版本化资料</h2></div><span class="source-chip">只读 · 本地快照</span></div><p class="panel-hint">网页和 Agent 使用相同记录、版本和来源。缺测与没有匹配项会明确显示。</p><form id="data-query-form" class="data-query-form"><label>能力<select id="query-kind"><option value="coverage">覆盖</option><option value="situation">态势</option><option value="history">历史与经验</option><option value="changes">变化</option><option value="lookup">回查</option></select></label><label>地区<input id="query-region" value="香港" autocomplete="off"></label><label>记录或版本（回查可用）<input id="query-id" placeholder="例如 hong-kong-rain-2026-11"></label><button class="primary-button" type="submit">查询资料 <span>→</span></button></form><div id="data-query-result" class="query-result" aria-live="polite"></div></section>
-      <section class="panel experience-panel" id="experience"><div class="panel-head"><div><span class="eyebrow">09 · 亲历经验</span><h2>先在本地写一份可编辑草稿</h2></div><span class="source-chip">默认不提交</span></div><p class="panel-hint">这是本机草稿流程，不会上传内容。提交前需分别确认准确性、匿名、翻译、Agent 读取和再分发授权。</p><form id="experience-form" class="experience-form"><label>标题<input id="experience-title" required placeholder="例如：洪水来临前，哪项准备真正有用"></label><label>地区<input id="experience-region" required placeholder="城市、流域或行政区"></label><label>灾种<input id="experience-hazard" required placeholder="洪水、高温、山火等"></label><label>经历摘要<textarea id="experience-summary" rows="4" required placeholder="只写你愿意保留的事实和适用条件"></textarea></label><div class="consent-grid"><label><input type="checkbox" id="consent-accuracy"> 内容准确</label><label><input type="checkbox" id="consent-anonymous"> 匿名展示</label><label><input type="checkbox" id="consent-translation"> 允许翻译</label><label><input type="checkbox" id="consent-agent"> 允许 Agent 读取</label><label><input type="checkbox" id="consent-redistribution"> 允许再分发</label></div><div class="form-actions"><button class="primary-button" type="submit">保存本地草稿 <span>→</span></button><span id="draft-status">尚未保存</span></div></form><div id="draft-preview" class="draft-preview" hidden></div></section>
-      <section class="panel permission-panel"><div class="panel-head"><div><span class="eyebrow">10 · 权限状态</span><h2>默认只读，重大动作由你确认</h2></div><span class="status-pill action">安全边界</span></div><div class="permission-list"><div><b>已启用</b><span>read:public-climate · read:public-experience · read:user-location</span></div><div><b>默认关闭</b><span>read:user-context · notify:user · submit:community</span></div><div><b>禁止自动执行</b><span>订票、付款、改日历、联系他人、公开经验、迁移或撤离</span></div></div></section>
-      <footer><span>ENSO Action Commons · 个人 Agent 行动网络 MVP</span><span>数据快照 2026.12.21 · <a href="../README.md">项目说明</a> · <a href="../skills/enso-watch/SKILL.md">enso-watch Skill</a></span></footer>
     </main>
-  </div>
-  <script src="app.js"></script>
-</body>
+    <footer class="wrap" id="footer"></footer>
+    <dialog id="sheet"></dialog>
+    <div id="notice" role="status"></div>
+    <noscript>请启用 JavaScript。Please enable JavaScript.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>

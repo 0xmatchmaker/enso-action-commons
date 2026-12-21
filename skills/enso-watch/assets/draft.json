@@ -1,0 +1,25 @@
+{
+  "region": "",
+  "layer": "",
+  "language": "",
+  "when": "",
+  "duration": "",
+  "signals": "",
+  "actions": "",
+  "worked": "",
+  "failed": "",
+  "lead": "",
+  "applies": "",
+  "limits": "",
+  "rights": {
+    "anonymous": true,
+    "accuracy": false,
+    "web": false,
+    "translate": false,
+    "agent": false,
+    "permanent": false,
+    "redistribute": false
+  },
+  "confirm": false,
+  "redacted": false
+}

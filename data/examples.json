@@ -1,0 +1,98 @@
+[
+  {
+    "id": "demo-hk",
+    "region": "hk",
+    "type": "experience",
+    "layer": "rain",
+    "coverage": "example",
+    "source": "sample",
+    "zh": "下班前收到交通提示。我先查了两条线，提前半小时改乘地铁。只看平时的路线让我错过了临时调整。",
+    "en": "A transit bulletin arrived before work ended. Checking two lines half an hour early helped me switch trains. My usual route missed a service change.",
+    "unit": "—",
+    "basis": "—",
+    "title": {
+      "zh": "晚高峰的换乘",
+      "en": "Changing trains at rush hour"
+    },
+    "applies": {
+      "zh": "有公共交通替代时",
+      "en": "When alternate transit exists"
+    },
+    "synthetic": true,
+    "language": "zh",
+    "translation": "machine",
+    "rights": {
+      "web": true,
+      "agent": true,
+      "translate": true,
+      "redistribute": true,
+      "permanent": true,
+      "anonymous": true,
+      "accuracy": true
+    }
+  },
+  {
+    "id": "demo-wuhan",
+    "region": "wuhan",
+    "type": "experience",
+    "layer": "land",
+    "coverage": "example",
+    "source": "sample",
+    "zh": "高温天我提前一天问清开放的等候区。只看日均气温没能反映午后的感受。",
+    "en": "I checked the waiting area a day ahead in hot weather. A daily mean missed afternoon conditions.",
+    "unit": "—",
+    "basis": "—",
+    "title": {
+      "zh": "午后接送",
+      "en": "Afternoon pickup"
+    },
+    "applies": {
+      "zh": "学校有室内等候区时",
+      "en": "Schools with indoor waiting areas"
+    },
+    "synthetic": true,
+    "language": "zh",
+    "translation": "machine",
+    "rights": {
+      "web": true,
+      "agent": true,
+      "translate": true,
+      "redistribute": true,
+      "permanent": true,
+      "anonymous": true,
+      "accuracy": true
+    }
+  },
+  {
+    "id": "demo-id",
+    "region": "id",
+    "type": "experience",
+    "layer": "water",
+    "coverage": "example",
+    "source": "sample",
+    "zh": "听到限水通知后，我提前一周和邻居核对供水时间。旧表格没有反映改动。",
+    "en": "A week before restrictions, I checked supply hours with neighbours. An older schedule missed changes.",
+    "unit": "—",
+    "basis": "—",
+    "title": {
+      "zh": "旱季的供水表",
+      "en": "Water schedules"
+    },
+    "applies": {
+      "zh": "有轮流供水安排时",
+      "en": "Rotating water supply only"
+    },
+    "synthetic": true,
+    "language": "zh",
+    "translation": "machine",
+    "rights": {
+      "web": true,
+      "agent": true,
+      "translate": true,
+      "redistribute": true,
+      "permanent": true,
+      "anonymous": true,
+      "accuracy": true
+    }
+  }
+]

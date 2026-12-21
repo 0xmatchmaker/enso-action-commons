@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENSO Action Commons 0.2 / published record",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "region",
+    "source",
+    "publisher",
+    "url",
+    "coverage",
+    "published",
+    "retrieved",
+    "review",
+    "type",
+    "freshness",
+    "unit",
+    "basis",
+    "layer",
+    "text",
+    "map"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "observed",
+        "forecast",
+        "research",
+        "official_alert",
+        "experience",
+        "scenario",
+        "action"
+      ]
+    },
+    "freshness": {
+      "enum": [
+        "valid",
+        "expired",
+        "unknown"
+      ]
+    },
+    "review": {
+      "enum": [
+        "example",
+        "sourced",
+        "approved"
+      ]
+    },
+    "layer": {
+      "enum": [
+        "sea",
+        "land",
+        "rain",
+        "water",
+        "eco",
+        "impact"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "published": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "world",
+    "zh": "全球",
+    "en": "Global",
+    "lon": 173,
+    "lat": 9,
+    "zone": "UTC",
+    "aliases": [
+      "全球背景",
+      "worldwide",
+      "ENSO",
+      "厄尔尼诺",
+      "El Niño"
+    ],
+    "official": ""
+  },
+  {
+    "id": "hk",
+    "zh": "香港",
+    "en": "Hong Kong",
+    "lon": 114.17,
+    "lat": 22.3,
+    "zone": "Asia/Hong_Kong",
+    "aliases": [
+      "香港特别行政区",
+      "香港特別行政區",
+      "Hongkong",
+      "HKG"
+    ],
+    "official": "https://www.hko.gov.hk/en/wxinfo/currwx/current.htm"
+  },
+  {
+    "id": "wuhan",
+    "zh": "武汉",
+    "en": "Wuhan",
+    "lon": 114.31,
+    "lat": 30.59,
+    "zone": "Asia/Shanghai",
+    "aliases": [
+      "武汉市",
+      "武漢",
+      "武漢市"
+    ],
+    "official": "https://www.nmc.cn/"
+  },
+  {
+    "id": "pacific",
+    "zh": "赤道太平洋",
+    "en": "Equatorial Pacific",
+    "lon": -145,
+    "lat": 0,
+    "zone": "UTC",
+    "aliases": [
+      "太平洋",
+      "Niño 3.4",
+      "Niño3.4",
+      "nino3.4",
+      "nino 3.4"
+    ],
+    "official": ""
+  },
+  {
+    "id": "id",
+    "zh": "印度尼西亚",
+    "en": "Indonesia",
+    "lon": 113.5,
+    "lat": -2,
+    "zone": "Asia/Jakarta",
+    "aliases": [
+      "印尼",
+      "Jakarta",
+      "雅加达"
+    ],
+    "official": ""
+  },
+  {
+    "id": "ea",
+    "zh": "赤道东非",
+    "en": "Equatorial East Africa",
+    "lon": 38,
+    "lat": 0,
+    "zone": "Africa/Nairobi",
+    "aliases": [
+      "东非",
+      "East Africa"
+    ],
+    "official": ""
+  },
+  {
+    "id": "pa",
+    "zh": "巴拿马运河",
+    "en": "Panama Canal",
+    "lon": -79.7,
+    "lat": 9.1,
+    "zone": "America/Panama",
+    "aliases": [
+      "巴拿马",
+      "Panama"
+    ],
+    "official": ""
+  },
+  {
+    "id": "pe",
+    "zh": "秘鲁沿岸",
+    "en": "Coastal Peru",
+    "lon": -81,
+    "lat": -6,
+    "zone": "America/Lima",
+    "aliases": [
+      "秘鲁",
+      "Peru",
+      "Perú"
+    ],
+    "official": ""
+  }
+]
