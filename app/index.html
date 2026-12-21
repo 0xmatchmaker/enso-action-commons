@@ -3,31 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>厄尔尼诺观测站 · ENSO Observatory</title>
+  <title>厄尔尼诺观测台 · 个人驾驶舱</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">ENSO OBSERVATORY · MVP</p>
-      <h1>厄尔尼诺观测站</h1>
-      <p class="subtitle">中文优先的全球影响监测入口，先把事实、来源和更新时间放在一起。</p>
-      <p class="notice">样例快照截至 2026-12-21。这里展示公开资料中的观测与研究入口，不替代官方预报，也不自行作科学归因。</p>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="controls" aria-label="筛选器">
-      <label>监测维度<select id="dimension"><option value="all">全部维度</option></select></label>
-      <label>信息状态<select id="status"><option value="all">全部状态</option><option value="observed">已观测</option><option value="forecast">机构预测</option><option value="research">历史研究</option></select></label>
-      <span id="count" class="count"></span>
-    </section>
-    <section id="cards" class="cards" aria-live="polite"></section>
-    <section class="sources">
-      <div class="section-heading"><h2>原始来源</h2><p>每条记录都关联来源类型、日期与链接。</p></div>
-      <div id="source-list" class="source-list"></div>
-    </section>
-  </main>
-  <footer><div class="wrap"><span>开源项目 · MIT License</span><a href="https://github.com/" rel="noreferrer">欢迎在 GitHub 参与贡献</a></div></footer>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">E</span><div><strong>厄尔尼诺观测台</strong><small>个人行动驾驶舱</small></div></div>
+      <div class="profile-card">
+        <div class="profile-label">我的观察点</div>
+        <select id="location" aria-label="选择我的观察点">
+          <option value="香港">香港</option><option value="武汉">武汉</option><option value="上海">上海</option><option value="东京">东京</option>
+        </select>
+        <p id="location-note">沿海、湿热与暴雨出行风险</p>
+      </div>
+      <nav aria-label="主导航">
+        <a class="nav-item active" href="#cockpit"><span>⌂</span>驾驶舱</a>
+        <a class="nav-item" href="#scenarios"><span>◌</span>推演路径</a>
+        <a class="nav-item" href="#actions"><span>✓</span>行动清单</a>
+        <a class="nav-item" href="#sources"><span>↗</span>数据与来源</a>
+      </nav>
+      <div class="side-footer"><div class="mini-status"><i></i><span>资料快照正常</span></div><p>上次整理<br><b>2026.12.21 10:12</b></p></div>
+    </aside>
+    <main class="main" id="cockpit">
+      <header class="topbar"><div><p class="kicker">MONDAY · 个人气候驾驶舱</p><h1>先知道，再行动。</h1></div><div class="topbar-right"><span class="update-dot"><i></i>7 条观测已加载</span><button class="ghost-button" id="reset-progress">重置准备度</button></div></header>
+      <section class="action-window" aria-label="行动窗口"><div class="window-icon">!</div><div><span class="eyebrow">本周行动窗口</span><h2>用 15 分钟，把不确定性变成准备度</h2><p>当前资料支持“继续观察”，也足以让你完成几项低成本准备。先做一件与自己直接相关的事。</p></div><div class="window-progress"><strong id="progress-percent">0%</strong><span>准备度</span><div class="progress-track"><b id="progress-bar"></b></div></div></section>
+      <section class="cockpit-grid">
+        <article class="panel situation" id="situation"><div class="panel-head"><div><span class="eyebrow">01 · 当前态势</span><h2>你现在需要知道什么</h2></div><span class="source-chip">官方诊断 · 12 月 10 日</span></div><div class="situation-body"><div class="state-orb"><div class="orb-ring"><span>ENSO</span><strong>强</strong></div><small>热带太平洋<br>海气状态</small></div><div class="situation-copy"><h3>强厄尔尼诺信号仍在，个人影响正在分化。</h3><p>海气状态已经被官方诊断记录。你的本地降水、闷热和出行体验要继续看本地观测，不能由全球信号直接替代。</p><div class="signal-list"><div><b>已观测</b><span>热带太平洋信号显著</span></div><div><b class="amber">待观察</b><span>东亚大范围雨型尚未确认</span></div><div><b class="teal">可行动</b><span>先做通用的天气韧性准备</span></div></div></div></div><div class="metric-row"><div><span>我的位置</span><b id="location-metric">香港</b><small id="local-metric">11 月降雨高于常年 76%</small></div><div><span>当前关注</span><b>降雨 · 高温</b><small>个人暴露面</small></div><div><span>资料更新时间</span><b>12.21</b><small>保持来源可追溯</small></div></div></article>
+        <article class="panel next-action"><div class="panel-head"><div><span class="eyebrow">02 · 下一步</span><h2>今天做一件事</h2></div><span class="pulse">现在</span></div><div class="focus-action"><span class="action-number">A1</span><div><h3>打开你所在地区的官方天气与灾害提醒</h3><p>把“我应该关注什么”变成手机上的具体入口。完成后，你会更早看到暴雨、高温和出行变化。</p><span class="basis">通用防灾准备 · 不依赖厄尔尼诺归因</span></div></div><button class="primary-button" data-action="a1">标记为已完成 <span>→</span></button><div class="next-foot"><span>预计 3 分钟</span><span>低成本 · 高复用</span></div></article>
+      </section>
+      <section class="panel scenario-panel" id="scenarios"><div class="panel-head"><div><span class="eyebrow">03 · 推演路径</span><h2>把全球信号翻译成你的下一步</h2></div><p class="panel-hint">推演是准备工具，不是事件预言</p></div><div class="scenario-tabs" role="tablist"><button class="scenario-tab active" data-scenario="rain">降雨波动</button><button class="scenario-tab" data-scenario="heat">湿热累积</button><button class="scenario-tab" data-scenario="uncertainty">信息不确定</button></div><div id="scenario-content"></div></section>
+      <section class="lower-grid"><article class="panel watch-panel"><div class="panel-head"><div><span class="eyebrow">04 · 观察仪表</span><h2>你要持续看什么</h2></div><a href="#sources" class="text-link">查看全部来源 →</a></div><div class="watch-list"><div class="watch-row"><span class="watch-icon blue">◉</span><div><b>厄尔尼诺海气状态</b><small>热带太平洋 · NOAA CPC</small></div><strong class="status-pill observed">已观测</strong></div><div class="watch-row"><span class="watch-icon amber">≈</span><div><b>中国及东亚降水</b><small>大范围雨型仍需后续资料</small></div><strong class="status-pill wait">待观察</strong></div><div class="watch-row"><span class="watch-icon teal">⌁</span><div><b id="watch-location">香港</b><small>本地天气 · 官方预警优先</small></div><strong class="status-pill action">可行动</strong></div><div class="watch-row"><span class="watch-icon purple">↗</span><div><b>历史研究入口</b><small>只引用原始论文，不做自行归因</small></div><strong class="status-pill research">研究</strong></div></div></article><article class="panel exposure-panel"><div class="panel-head"><div><span class="eyebrow">05 · 我的暴露面</span><h2>你最想保护什么</h2></div></div><p class="exposure-intro">选择后，行动清单会优先显示与你相关的准备项。</p><div class="exposure-grid"><button class="exposure selected" data-exposure="出行"><span>↝</span>出行</button><button class="exposure" data-exposure="居住"><span>⌂</span>居住</button><button class="exposure" data-exposure="家人"><span>♡</span>家人</button><button class="exposure" data-exposure="饮食"><span>◒</span>饮食</button><button class="exposure" data-exposure="工作"><span>▣</span>工作</button><button class="exposure" data-exposure="健康"><span>＋</span>健康</button></div><div class="exposure-tip"><b>当前优先</b><span>出行 · 居住 · 家人</span></div></article></section>
+      <section class="panel actions-panel" id="actions"><div class="panel-head"><div><span class="eyebrow">06 · 行动队列</span><h2>把准备拆成可完成的小步</h2></div><span id="done-label">0 / 6 已完成</span></div><div class="action-columns"><div class="action-column"><h3><i class="today-dot"></i>今天 · 72 小时内</h3><div class="check-action"><input type="checkbox" id="a1"><label for="a1"><b>打开本地官方天气与灾害提醒</b><small>预计 3 分钟 · 出行</small></label></div><div class="check-action"><input type="checkbox" id="a2"><label for="a2"><b>检查手机电量、充电线和常用药</b><small>预计 5 分钟 · 家人 / 健康</small></label></div></div><div class="action-column"><h3><i class="week-dot"></i>本周 · 30 分钟内</h3><div class="check-action"><input type="checkbox" id="a3"><label for="a3"><b>找出一条暴雨或高温时的替代路线</b><small>预计 10 分钟 · 出行</small></label></div><div class="check-action"><input type="checkbox" id="a4"><label for="a4"><b>和家人约定一个联系与集合方式</b><small>预计 10 分钟 · 家人</small></label></div></div><div class="action-column"><h3><i class="month-dot"></i>本月 · 留出一次复盘</h3><div class="check-action"><input type="checkbox" id="a5"><label for="a5"><b>记录一次本地异常天气与实际影响</b><small>预计 5 分钟 · 观察</small></label></div><div class="check-action"><input type="checkbox" id="a6"><label for="a6"><b>更新家庭应急联系人与重要文件位置</b><small>预计 15 分钟 · 居住</small></label></div></div></div></section>
+      <section class="panel sources-panel" id="sources"><div class="panel-head"><div><span class="eyebrow">07 · 数据与来源</span><h2>每个判断都能回到出处</h2></div><span class="source-chip">公开资料快照</span></div><div id="source-list" class="source-list"></div><div class="boundary-note"><b>边界声明</b><span>本驾驶舱把研究、官方观测和个人准备放在一起，但不把一次天气事件直接归因于厄尔尼诺，也不输出自行编造的可信度分数。</span></div></section>
+      <footer><span>厄尔尼诺观测台 · 个人行动驾驶舱 MVP</span><span>数据快照 2026.12.21 · <a href="../README.md">项目说明</a></span></footer>
+    </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
