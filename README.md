@@ -18,10 +18,10 @@
 需要 Python 3。仓库根目录执行：
 
 ```bash
-python3 -m http.server 8000 --directory app
+python3 -m http.server 8000
 ```
 
-浏览器打开 <http://localhost:8000>。仪表盘会读取仓库中的 `data/observations.json` 和 `data/sources.json`。直接双击 `app/index.html` 可能因浏览器的跨域限制无法加载数据。
+浏览器打开 <http://localhost:8000/app/>。仪表盘会读取仓库中的 `data/observations.json` 和 `data/sources.json`。直接双击 `app/index.html` 可能因浏览器的跨域限制无法加载数据。
 
 ## 首版已实现
 

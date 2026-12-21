@@ -1,5 +1,5 @@
 name: 新数据源或校订
- description: 提议新增公开数据源，或校订现有记录
+description: 提议新增公开数据源，或校订现有记录
 body:
   - type: input
     id: source
