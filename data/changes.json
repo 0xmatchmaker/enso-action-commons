@@ -1,0 +1,22 @@
+[
+  {
+    "id": "change-enso-2026-12-21",
+    "version": "2026.12.21",
+    "previous_version": "2026.12.14",
+    "scope": "全球 ENSO 背景",
+    "kind": "revised",
+    "summary": "更新 NOAA CPC 诊断的发布日期和覆盖期。",
+    "source_id": "noaa-cpc-enso",
+    "updated_at": "2026-12-21"
+  },
+  {
+    "id": "change-hko-2026-12-21",
+    "version": "2026.12.21",
+    "previous_version": "2026.12.14",
+    "scope": "香港区域观测",
+    "kind": "new",
+    "summary": "新增香港 2026 年 11 月天气月报记录。",
+    "source_id": "hko-202611",
+    "updated_at": "2026-12-21"
+  }
+]

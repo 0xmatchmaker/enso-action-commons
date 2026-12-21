@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/0xmatchmaker/enso-action-commons/contracts/public-data.schema.json",
+  "title": "ENSO Action Commons public record",
+  "type": "object",
+  "required": ["id", "region", "status", "summary", "source_id", "version", "coverage", "freshness"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "region": {"type": "string", "minLength": 1},
+    "status": {"enum": ["observed", "forecast", "official_alert", "research", "experience", "scenario", "action"]},
+    "summary": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "coverage": {"type": "string", "minLength": 1},
+    "freshness": {"enum": ["valid", "stale", "unknown", "withdrawn"]},
+    "interpretation_note": {"type": "string"}
+  },
+  "additionalProperties": true
+}
