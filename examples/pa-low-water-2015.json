@@ -1,0 +1,22 @@
+{
+  "id": "pa-low-water-2015",
+  "task": "pa-shipping-2015",
+  "region": "pa",
+  "layer": "impact",
+  "coverage": "2015",
+  "evidence": "historical",
+  "status": "supported",
+  "zh": "2015 年巴拿马运河降雨减少、水位下降，运营方限制了部分大型船舶通行。",
+  "en": "In 2015, lower rainfall reduced water levels in the Panama Canal. Operators restricted passage for some large vessels.",
+  "scope": "巴拿马运河在该年低水位期间受限制的部分大型船舶。",
+  "uncertainty": "这段回顾没有列明具体吃水阈值，不能推断所有船舶停航或今天仍有限制。",
+  "source": {
+    "publisher": "NASA",
+    "title": "El Niño",
+    "url": "https://science.nasa.gov/earth/explore/el-nino/",
+    "locator": "Effects on People and Places — paragraph on Central America and the Panama Canal",
+    "accessed": "2026-12-21",
+    "supports": "该段分别列出 1998、2015 和 2023 年，说明低水位与部分大型船舶通行限制之间的关系。"
+  },
+  "reuse": "public-link-own-summary"
+}

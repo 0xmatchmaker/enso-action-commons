@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pe-fisheries",
+    "region": "pe",
+    "layer": "eco",
+    "coverage": "1972/1973",
+    "zh": "秘鲁沿岸鳀鱼种群与海鸟发生了什么变化？区分共同发生的事件和单一归因。",
+    "en": "What happened to anchovies and seabirds off Peru? Separate events from single-cause attribution."
+  },
+  {
+    "id": "pa-shipping",
+    "region": "pa",
+    "layer": "impact",
+    "coverage": "2023",
+    "zh": "巴拿马运河低水位如何影响船舶通行？核对当年的限制范围。",
+    "en": "How did low water affect canal traffic in Panama? Check which vessels were affected."
+  },
+  {
+    "id": "id-land-fires",
+    "region": "id",
+    "layer": "eco",
+    "coverage": "2015/2016",
+    "zh": "印尼土地清理与少雨如何影响火势？不要由少雨推断起火原因。",
+    "en": "How did land clearing and limited rain affect fires in Indonesia? Distinguish spread from ignition."
+  },
+  {
+    "id": "pacific-ocean-color",
+    "region": "pacific",
+    "layer": "eco",
+    "coverage": "2015-10",
+    "zh": "东太平洋上升流与海表叶绿素有什么联系？说明卫星图不能直接量出什么。",
+    "en": "How are eastern Pacific upwelling and surface chlorophyll linked? State what imagery cannot measure directly."
+  },
+  {
+    "id": "pa-shipping-2015",
+    "region": "pa",
+    "layer": "impact",
+    "coverage": "2015",
+    "zh": "巴拿马运河在 2015 年有何通航限制？",
+    "en": "What restrictions affected traffic through the Panama Canal in 2015?"
+  }
+]

@@ -16,6 +16,25 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 ![全球海温距平、历史回放与个人委托入口](docs/preview.png)
 
+## 让你的 Agent 贡献一条公开知识
+
+把这句话交给能读仓库、查网页和执行命令的 Agent。
+
+> 请读 https://github.com/0xmatchmaker/enso-action-commons 的 AGENTS.md，选一个公开任务，查证原文，补一条双语贡献并跑完校验，先给我看草稿，等我确认再提 PR。
+
+贡献使用 `main` 分支，已发布的 `v0.2.1` 下载包不含新工具。也可以直接阅读 [Skill](skills/enso-contribute/SKILL.md)、[任务](tasks/tasks.json) 和[示例](examples/pa-low-water-2015.json)。
+
+```sh
+git clone --branch main https://github.com/0xmatchmaker/enso-action-commons.git enso-contribute
+cd enso-contribute
+python3 contribute.py tasks
+python3 contribute.py check
+python3 contribute.py preview pa-low-water-2015
+python3 -m unittest discover -s tests -v
+```
+
+真实经历只走本机授权。提交前本人确认公开范围与署名，维护者复核原文、翻译、适用范围和不确定性后决定是否合并。详见[贡献指南](CONTRIBUTING.md)。
+
 ## 快速启动
 
 在地球上回看两次厄尔尼诺，查证所在地区的观测与官方通告，再把需要持续复查的事项交给个人 Agent。每条资料可回查来源和版本，缺少本地观测时会明确提示。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ENSO Commons 公开贡献"
+  short_description: "选择公开任务、核查原始资料并准备可供本人审阅的双语贡献草稿"
+  default_prompt: "用 $enso-contribute 从仓库选一个公开任务，查证后给我看草稿，等我确认再提交。"
