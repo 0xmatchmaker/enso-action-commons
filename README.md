@@ -1,14 +1,24 @@
 # ENSO Action Commons
 
-**全球厄尔尼诺个体行动网络 · v0.2.1**　[English quick start](#english-quick-start)
+**全球厄尔尼诺个体行动网络 · v0.2.1**　[English](#our-vision) · [特别致谢](#特别致谢)
 
-在地球上回看两次厄尔尼诺，查证所在地区的观测与官方通告，再把需要持续复查的事项交给个人 Agent。每条资料可回查来源和版本，缺少本地观测时会明确提示。
+## 愿景
+
+ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对厄尔尼诺（El Niño）带来的系统性变化。
+
+气候科学帮助我们理解厄尔尼诺如何改变全球的气温和降水。这些变化又如何影响人们的日常生活？哪些迹象值得留意？什么时候行动还来得及？哪些做法在当地真正有效？回答这些问题的知识，分散在社会的各个角落。
+
+**每个人既是全球变化的承受者，也是理解这种变化的知识贡献者。**
+
+我们希望把科学观测和各地的亲历经验联系起来，让每个人在做决定时都能借鉴他人在相似处境下的经验。我们相信，从一场全球性事件出发，可以逐渐生长出成千上万条通往个人日常生活的路径。
 
 [版本说明](https://github.com/0xmatchmaker/enso-action-commons/releases/tag/v0.2.1) · [下载完整项目](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.1.zip) · [下载 enso-watch Skill](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip) · [SHA-256](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip.sha256)
 
 ![全球海温距平、历史回放与个人委托入口](docs/preview.png)
 
 ## 快速启动
+
+在地球上回看两次厄尔尼诺，查证所在地区的观测与官方通告，再把需要持续复查的事项交给个人 Agent。每条资料可回查来源和版本，缺少本地观测时会明确提示。
 
 首次试用请下载完整项目。需要 Python 3.10 或以上，浏览器和命令行客户端共用本地服务。使用 Git 可直接运行以下命令。
 
@@ -25,8 +35,8 @@ python3 server.py
 | 想了解什么 | 试一试 |
 | --- | --- |
 | 两次事件有哪些异同？ | 拖动地球或用方向键旋转。切换 1997–98 与 2026，播放海温变化，进入「历史对照」查看 Niño 3.4 周序列和历史影响。 |
-| 本地有什么变化？ | 在「地区资料」选香港，点「刷新公开来源」。回首页输入「关注香港降雨，周五接孩子前提醒我」。再查武汉，比较缺测时的简报。 |
-| 怎样贡献经历？ | 在首页输入「我在武汉经历过一次洪水，帮我整理成经验」。检查草稿，逐项选择公开、翻译和转述权限。请用合成内容试用[本机审核与撤回](CONTRIBUTING.md)。 |
+| 本地有什么变化？ | 在「地区资料」选香港，点「刷新公开来源」。回首页输入「关注香港的降雨变化，有新观测时提醒我」。再查武汉，比较缺测时的简报。 |
+| 怎样贡献经验？ | 在「亲历经验」中选择「写下经历」，整理草稿，逐项选择公开、翻译和转述权限。请用合成内容试用[本机审核与撤回](CONTRIBUTING.md)。 |
 
 <details>
 <summary>查看个人简报和历史对照截图</summary>
@@ -61,13 +71,34 @@ python3 skill_release.py --install .local/skills \
 - **持续关注**　网页按本机规则整理简报。确认频率、截止时间并授权后才复查。每次保存一个委托，关闭页面后停止，重开时未到期的授权仍有效。命令行调度需保持前台运行。两端都可暂停、恢复或取消。
 - **隐私与判断**　个人安排留在本机。示例均为合成内容，投稿审核与撤回限本机。程序不会自动发帖、付款、联系他人或修改行程。简报不能替代当地官方预警。
 
+## Our vision
+
+ENSO Action Commons is a fully open-source guide to help people respond to the far-reaching changes El Niño brings.
+
+Climate science helps explain how El Niño shifts temperatures and rainfall around the world. People in different communities know how those shifts affect daily life, which signs matter, when there is still time to act and what works locally.
+
+**Everyone who lives through global change can also contribute to our understanding of it.** As people share firsthand accounts alongside scientific observations, we can trace thousands of ways a single global event reaches into daily life. Each account can help someone facing a similar choice decide how to act.
+
 ## English quick start
 
 [Download the full project](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.1.zip), extract it and run `python3 server.py` from the project root with Python 3.10+. Open the [English app](http://127.0.0.1:8000/app/en.html). No cloud account or model key is required.
 
-Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong Kong rainfall before school pickup on Friday.” Review the sources and gaps before authorizing checks. The browser uses local rules and checks only while open. The Python client needs a running foreground process. Local briefs cannot replace official warnings.
+Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong Kong rainfall and tell me when new observations arrive.” Review the sources and gaps before authorizing checks. The browser uses local rules and checks only while open. The Python client needs a running foreground process. Local briefs cannot replace official warnings.
 
 [Download enso-watch](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip) and verify its [SHA-256](releases/enso-watch-0.2.1.zip.sha256). The Skill requires the local service. See the [installation guide](skills/enso-watch/README.md), [examples](skills/enso-watch/examples/brief.md) and [API](contracts/README.md).
+
+## 特别致谢
+
+感谢以下四个开源项目的作者、维护者和贡献者。你们把观测方法、分析过程和工具公开，让更多人能够核查气候信号、理解当地影响，并为可能发生的变化做准备。
+
+**Special thanks** to the authors, maintainers and contributors of these four MIT-licensed projects for making climate observations, impact analysis and practical guidance accessible to everyone.
+
+| 开源项目 · Project | 公开分享的工作 | Contribution |
+| --- | --- | --- |
+| [El Niño Dashboard](https://github.com/jp1309/el-nino-dashboard) | 展示热带太平洋每周海温变化，帮助读者对照 Niño 区域指数与 NOAA 的官方预测。 | Weekly Pacific sea temperatures, Niño region indices and NOAA forecasts. |
+| [ENSO Ready Global](https://github.com/amberbellou/enso-ready-global) | 将当地历史降雨、季节预测和防范建议整理成通俗的多语言简报。 | Plain-language local briefings with rainfall history, seasonal outlooks and preparedness checklists. |
+| [ENSO Analytics](https://github.com/SAI-798/ENSO-Analytics) | 结合气候记录、农作物产量、经济损失和受灾人口数据，分析历史事件的社会影响。 | Historical analysis of crop yields, economic losses and populations affected by climate events. |
+| [Climate Observer](https://github.com/Matt29/climate-observer) | 通过交互地球和地图呈现海陆温度距平，并追踪海冰变化与珊瑚白化风险。 | Interactive maps of ocean and land temperature anomalies, sea ice and coral bleaching risk. |
 
 ## 项目文档
 
