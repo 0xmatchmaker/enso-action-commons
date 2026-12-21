@@ -150,9 +150,9 @@ Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong K
 
 ## 特别致谢
 
-感谢以下四个开源项目的作者、维护者和贡献者。你们把观测方法、分析过程和工具公开，让更多人能够核查气候信号、理解当地影响，并为可能发生的变化做准备。
+感谢以下七个开源项目的作者、维护者和贡献者。你们公开分享研究方法和产品设计，帮助更多人读懂气候信号、了解当地影响。本项目使用的数据及其出处见[资料来源](docs/sources.md)。
 
-**Special thanks** to the authors, maintainers and contributors of these four MIT-licensed projects for making climate observations, impact analysis and practical guidance accessible to everyone.
+**Special thanks** to the authors, maintainers and contributors of these seven MIT-licensed projects for sharing their research methods and product designs. Their work helps people understand climate signals and local impacts. See [Data sources](docs/sources.md) for the data used in ENSO Action Commons.
 
 | 开源项目 · Project | 公开分享的工作 | Contribution |
 | --- | --- | --- |
@@ -160,6 +160,9 @@ Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong K
 | [ENSO Ready Global](https://github.com/amberbellou/enso-ready-global) | 将当地历史降雨、季节预测和防范建议整理成通俗的多语言简报。 | Plain-language local briefings with rainfall history, seasonal outlooks and preparedness checklists. |
 | [ENSO Analytics](https://github.com/SAI-798/ENSO-Analytics) | 结合气候记录、农作物产量、经济损失和受灾人口数据，分析历史事件的社会影响。 | Historical analysis of crop yields, economic losses and populations affected by climate events. |
 | [Climate Observer](https://github.com/Matt29/climate-observer) | 通过交互地球和地图呈现海陆温度距平，并追踪海冰变化与珊瑚白化风险。 | Interactive maps of ocean and land temperature anomalies, sea ice and coral bleaching risk. |
+| [El Niño Atlas](https://github.com/AlKhourdajie/El_Nino_Atlas) | 在同一页面对照一次厄尔尼诺事件的预报、提前采取的行动和实际影响，标明证据和记录缺口。 | A single view of forecasts, anticipatory action and observed impacts for one El Niño event, with evidence and gaps clearly marked. |
+| [ENSOwatch](https://github.com/Kripankc/el-nino-drought-agent) | 让农户按地点和作物对比当季降雨与作物需水量，并查看每条建议的依据。 | Local comparisons of seasonal rainfall and crop water needs, with the evidence behind each recommendation for farmers. |
+| [Barkley El Niño](https://github.com/mmwangONC/barkley-el-nino) | 用图表和定期海况报告对比温哥华岛近海历年观测，追踪厄尔尼诺信号。 | Charts and regular ocean reports that compare conditions off Vancouver Island across years and track El Niño signals. |
 
 ## 项目文档
 
