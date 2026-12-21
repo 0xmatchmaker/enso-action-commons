@@ -21,7 +21,7 @@
 
 **确认前停在本机。** 先审阅原文、完整差异、新文件、署名和 Git 提交邮箱。本人确认哪些文件可以长期公开、目标仓库、分支与 PR 文案后再操作。未获得确认时只保留本机草稿。需要安装贡献 Skill 时，把 `skills/enso-contribute/` 复制到宿主的技能目录，仍在项目根目录运行命令。
 
-以已获确认的个人 Fork 为例，先核对 `fork` 指向自己的公开副本，确认暂存区没有其他文件。将示例文件名、分支及 `YOUR_LOGIN` 换成实际值。若准备提交的 diff 与已确认内容不同，停下来重新确认。
+以已获本人确认的个人 Fork 为例，将 `YOUR_LOGIN`、文件名和分支换成实际值。首次参与可在 GitHub 上创建个人 Fork。若本地只有上游 `origin`，用 `git remote add fork https://github.com/YOUR_LOGIN/enso-action-commons.git` 关联个人副本。核对 `fork` 指向该副本，确认暂存区没有其他文件。若准备提交的 diff 与已确认内容不同，停下来重新确认。
 
 ```sh
 git remote -v

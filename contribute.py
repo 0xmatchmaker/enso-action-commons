@@ -140,7 +140,7 @@ def normalized(value):
 
 
 def check_record(record, path, tasks, schema, seen):
-    validate(record, schema, path.name)
+    validate(record, schema, "proposal")
     if record["id"] + ".json" != path.name:
         raise ValueError("id must match filename")
     task = tasks.get(record["task"])
@@ -181,7 +181,7 @@ def check_all(root=ROOT):
             try:
                 check_record(record, path, tasks, schema, seen)
             except ValueError as exc:
-                raise ValueError(f"{path}: {exc}") from exc
+                raise ValueError(f"{folder}/{path.name}: {exc}") from exc
             records[record["id"]] = record
     if not records:
         raise ValueError("no examples or proposals found")
@@ -235,6 +235,8 @@ def main():
             for key, row in tasks.items():
                 if key not in covered:
                     print(key, *(row[k] for k in SCOPE), row["zh"], row["en"], sep=" · ")
+            if len(covered) == len(tasks):
+                print("No open gaps. Review existing proposals or suggest a new task.")
         elif args.command == "preview":
             if args.id not in records:
                 raise ValueError("unknown proposal id (use the filename without .json)")
@@ -242,7 +244,8 @@ def main():
         else:
             print(f"OK · {len(tasks)} tasks · {len(records)} example(s) and proposal(s) · offline")
     except (ValueError, OSError) as exc:
-        print(f"ERROR · {exc}", file=sys.stderr)
+        message = str(exc).replace(str(ROOT) + "/", "")
+        print(f"ERROR · {message}", file=sys.stderr)
         return 1
     return 0
 

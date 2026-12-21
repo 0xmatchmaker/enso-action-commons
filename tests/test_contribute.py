@@ -177,6 +177,7 @@ class Contributions(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
             self.assertNotIn("Traceback", result.stderr)
+            self.assertNotIn(str(self.root.resolve()), result.stderr)
             return result.stdout if success else result.stderr
 
         template = json.loads(run("template", "pe-fisheries", "pe-seabirds"))
