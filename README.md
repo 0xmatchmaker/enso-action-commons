@@ -22,18 +22,34 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 > 请读 https://github.com/0xmatchmaker/enso-action-commons 的 AGENTS.md，选一个公开任务，查证原文，补一条双语贡献并跑完校验，先给我看草稿，等我确认再提 PR。
 
-贡献使用 `main` 分支，已发布的 `v0.2.1` 下载包不含新工具。也可以直接阅读 [Skill](skills/enso-contribute/SKILL.md)、[任务](tasks/tasks.json) 和[示例](examples/pa-low-water-2015.json)。
+### 第一次动手贡献
+
+准备好 Python 3.10+，在 `main` 分支的仓库根目录操作。无需安装 [Skill](skills/enso-contribute/SKILL.md)、登录或启动服务。`v0.2.1` 下载包不含贡献工具。已有 `main` 副本可跳过前两行。
 
 ```sh
 git clone --branch main https://github.com/0xmatchmaker/enso-action-commons.git enso-contribute
 cd enso-contribute
+git status --short --branch
 python3 contribute.py tasks
-python3 contribute.py check
-python3 contribute.py preview pa-low-water-2015
-python3 -m unittest discover -s tests -v
 ```
 
-真实经历只走本机授权。提交前本人确认公开范围与署名，维护者复核原文、翻译、适用范围和不确定性后决定是否合并。详见[贡献指南](CONTRIBUTING.md)。
+1. **挑一个问题。** `tasks` 只列出尚无示例或草稿的[任务](tasks/tasks.json)。用地区、时段和中英文关键词查 `data/history.json`、`data/atlas.json`、`examples/` 和 `contributions/`，确认能补充什么。
+2. **核对原文和图注。** 例如[这份海洋生态示例](examples/pacific-chlorophyll-2015-10.json)引用的 [NASA 叶绿素图](https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/)中，2015 年 10 月只覆盖前 20 天，2014 年 10 月覆盖整月。记录两段日期，避免把图上的差异写成两个整月的变化率。
+3. **给草稿取名。** 参照[巴拿马示例](examples/pa-low-water-2015.json)新建 `contributions/<id>.json`。用小写英文字母、数字和连字符自取草稿编号 `id`，与文件名去掉 `.json` 后一致。把任务编号填入 `task`，照抄任务的 `region`、`layer`、`coverage`。
+4. **写一条有证据的关系。** 按[证据分类](CONTRIBUTING.md#公开证据提案)选择 `evidence` 和 `status`。用自己的话写中英文摘要，在 `scope` 和 `uncertainty` 里交代范围与局限。按[字段规范](schemas/contribution.json)填写来源，包括无查询参数的 HTTPS 固定链接、段落或图表、实际查阅日和原文支持的结论。
+
+**核对草稿。** 下面的示范可以直接运行。任务 `pacific-ocean-color` 已有示例，所以不再出现在 `tasks` 中。检查自己的文件时，把 `preview` 的参数换成自己的草稿编号，最后一行改为 `cat contributions/<id>.json`，用实际编号替换 `<id>`。`preview` 只接收草稿编号，省去目录和扩展名。
+
+```sh
+python3 contribute.py check
+python3 contribute.py preview pacific-chlorophyll-2015-10
+python3 -m unittest discover -s tests -v
+git status --short
+git diff
+cat examples/pacific-chlorophyll-2015-10.json
+```
+
+`check` 离线运行，仍需人工核对原文、译文、隐私和使用权限。新文件在 `git status` 里标为 `??` 时，`git diff` 不显示其内容，用最后一行查看全文。真实经历只走本机授权。先把草稿和校验结果给本人看，确认公开文件、目标仓库和署名后再提交、推送或开 PR。详见[贡献指南](CONTRIBUTING.md)。
 
 ## 快速启动
 

@@ -1,0 +1,22 @@
+{
+  "id": "pacific-chlorophyll-2015-10",
+  "task": "pacific-ocean-color",
+  "region": "pacific",
+  "layer": "eco",
+  "coverage": "2015-10",
+  "evidence": "scientific",
+  "status": "supported",
+  "zh": "2015 年 10 月厄尔尼诺期间，东太平洋部分海域的海表叶绿素浓度较上年 10 月偏低。NASA 解释，表层暖水增厚，富含营养盐的深层水更难上涌，浮游植物能获得的营养盐随之减少。卫星叶绿素图无法直接测出上升流速度或鱼群数量。",
+  "en": "During El Niño in October 2015, surface chlorophyll concentrations were lower in parts of the eastern Pacific than in October 2014. NASA explains that a thicker layer of warm water suppressed the upwelling of nutrient-rich deep water, leaving fewer nutrients for phytoplankton. The satellite chlorophyll maps cannot directly measure upwelling speed or count fish.",
+  "scope": "东太平洋部分海域。NASA 的 Aqua 卫星 MODIS 仪器提供了两幅海表叶绿素图，观测期分别为 2014 年 10 月 1–31 日和 2015 年 10 月 1–20 日。",
+  "uncertainty": "两图覆盖的天数不同，不能据此计算两个完整月份的变化幅度。叶绿素是浮游植物的间接指标，单凭图像无法量出上升流速度、营养盐输送量或鱼群数量。",
+  "source": {
+    "publisher": "NASA Earth Observatory",
+    "title": "El Niño Disrupts the Marine Food Web",
+    "url": "https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/",
+    "locator": "October 2014 and October 2015 comparison maps and date labels, then paragraphs 2–3 below the maps",
+    "accessed": "2026-12-21",
+    "supports": "正文第 2 段把东太平洋暖水层加深、深层营养盐上涌受阻与海表叶绿素浓度下降联系起来。第 3 段说明两幅图用 Aqua MODIS 数据展示叶绿素浓度，图注列出各自的观测日期。"
+  },
+  "reuse": "public-link-own-summary"
+}
