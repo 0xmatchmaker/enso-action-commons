@@ -229,7 +229,11 @@ class Acceptance(unittest.TestCase):
 
         directory = self.tmp / "host"
         versions = []
-        for archive in (ARCHIVE.with_name("enso-watch-0.2.0.zip"), ARCHIVE):
+        for archive in (
+            ARCHIVE.with_name("enso-watch-0.2.0.zip"),
+            ARCHIVE.with_name("enso-watch-0.2.1.zip"),
+            ARCHIVE,
+        ):
             digest = archive.with_suffix(".zip.sha256").read_text().split()[0]
             link = activate(directory, archive, digest)
             self.assertEqual(link.resolve().name, digest)
@@ -237,6 +241,8 @@ class Acceptance(unittest.TestCase):
         self.assertRaises(
             ValueError, activate, directory, versions[0][0], versions[1][1]
         )
+        link = activate(directory, *versions[1])
+        self.assertIn('version: "0.2.1"', (link / "SKILL.md").read_text())
         link = activate(directory, *versions[0])
         self.assertEqual(link.resolve().name, versions[0][1])
         self.assertIn('version: "0.2.0"', (link / "SKILL.md").read_text())
@@ -257,7 +263,11 @@ class Acceptance(unittest.TestCase):
             self.assertIn(
                 f'version: "{c.VERSION}"', z.read("enso-watch/SKILL.md").decode()
             )
-        for archive in (ARCHIVE.with_name("enso-watch-0.2.0.zip"), ARCHIVE):
+        for archive in (
+            ARCHIVE.with_name("enso-watch-0.2.0.zip"),
+            ARCHIVE.with_name("enso-watch-0.2.1.zip"),
+            ARCHIVE,
+        ):
             self.assertEqual(
                 urlopen(self.url + "/" + archive.name).read(), archive.read_bytes()
             )

@@ -1,6 +1,6 @@
 # ENSO Action Commons
 
-**全球厄尔尼诺个体行动网络 · v0.2.1**　[让 Agent 贡献](#让你的-agent-贡献一条公开知识) · [English](#our-vision) · [特别致谢](#特别致谢)
+**全球厄尔尼诺个体行动网络 · v0.2.2**　[让 Agent 贡献](#让你的-agent-贡献一条公开知识) · [English](#our-vision) · [特别致谢](#特别致谢)
 
 ## 愿景
 
@@ -12,7 +12,9 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 我们希望把科学观测和各地的亲历经验联系起来，让每个人在做决定时都能借鉴他人在相似处境下的经验。我们相信，从一场全球性事件出发，可以逐渐生长出成千上万条通往个人日常生活的路径。
 
-[版本说明](https://github.com/0xmatchmaker/enso-action-commons/releases/tag/v0.2.1) · [下载完整项目](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.1.zip) · [下载 enso-watch Skill](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip) · [SHA-256](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip.sha256)
+[v0.2.2 变更说明](docs/v0.2.2.md) · [已发布版本与完整源码](https://github.com/0xmatchmaker/enso-action-commons/releases) · [本分支 enso-watch 包](releases/enso-watch-0.2.2.zip) · [SHA-256](releases/enso-watch-0.2.2.zip.sha256)
+
+本页对应当前源码。正式版本以 GitHub Releases 中的标签为准。[查看验证范围和未完成项](docs/acceptance.md)。
 
 ![全球海温距平、历史回放与个人委托入口](docs/preview.png)
 
@@ -30,7 +32,7 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 ### 第一次动手贡献
 
-准备好 Python 3.10+，在 `main` 分支的仓库根目录操作。直接读 [AGENTS.md](AGENTS.md) 或 [enso-contribute Skill](skills/enso-contribute/SKILL.md) 即可，无需安装、登录或启动服务。`v0.2.1` 下载包不含贡献工具。已有 `main` 副本可跳过前两行。
+准备好 Python 3.10+，在完整源码根目录操作。直接读 [AGENTS.md](AGENTS.md) 或 [enso-contribute Skill](skills/enso-contribute/SKILL.md) 即可，无需安装、登录或启动服务。贡献工具随 v0.2.2 完整源码提供。已有该版本或最新 `main` 副本可跳过前两行。
 
 ```sh
 git clone --branch main https://github.com/0xmatchmaker/enso-action-commons.git enso-contribute
@@ -67,7 +69,9 @@ cat examples/pacific-chlorophyll-2015-10.json
 1. **本人确认。** Agent 先展示来源、证据边界、变更全文、测试结果、公开署名和目标仓库。本人明确同意后，才可将确认过的文件提交到个人 Fork 的分支，向本项目 `main` [发起 PR](CONTRIBUTING.md#提交和维护者审核)。内容变动后重新确认。真实经历只走[本机分项授权](experiences/README.md)，不进 Git。
 2. **维护者审核。** `check` 离线检查格式、任务范围、引用字段和重复项。维护者另行核对原文、双语表述、隐私、许可和不确定性，决定退修或合并。合并提案仅收录到仓库，加入应用资料库需要另行审核。
 
-**云端协作助手**　[查看 Actions](https://github.com/0xmatchmaker/enso-action-commons/actions)。在 [PR 模板](.github/pull_request_template.md) 声明 `AI-generated: yes`、`assisted`、`no` 或 `unknown`，有对应 Issue 时填 `Issue: #编号`。工作流自动运行校验和测试，补充声明与已核实的 Issue 编号。新 Issue 自动分诊，周二香港时间 09:17 巡检积压和 CI。审核请求与异常提醒通过 GitHub 发送，合并由人决定。[操作说明与停用](docs/maintainer.md)
+**提交声明**　在 [PR 模板](.github/pull_request_template.md) 中单独写一行 `AI-generated: yes`（AI 生成）、`AI-generated: assisted`（AI 辅助）、`AI-generated: no`（未使用）或 `AI-generated: unknown`（待确认）。另起一行写 `Issue: #编号`，只填实际相关的本仓库 Issue。没有就留空。助手按作者声明标注，缺项会提示补充。
+
+**云端协作**　新 Issue 触发分诊。PR 触发离线校验和完整单测。首次 Fork 可能需先获准运行 CI。合并需要最新检查通过及独立 CODEOWNER 审批，作者不能自批。周二香港时间 09:17 计划巡检。查看[维护与通知](docs/maintainer.md)及[实测记录](docs/acceptance.md)。
 
 ## 快速启动
 
@@ -76,7 +80,7 @@ cat examples/pacific-chlorophyll-2015-10.json
 首次试用请下载完整项目。需要 Python 3.10 或以上，浏览器和命令行客户端共用本地服务。使用 Git 可直接运行以下命令。
 
 ```sh
-git clone --depth 1 --branch v0.2.1 https://github.com/0xmatchmaker/enso-action-commons.git
+git clone --depth 1 https://github.com/0xmatchmaker/enso-action-commons.git
 cd enso-action-commons
 python3 server.py
 ```
@@ -102,7 +106,7 @@ python3 server.py
 
 ## 安装 enso-watch
 
-**v0.2.1 将网页与 GitHub 的下载统一为同一个固定版本包。** 本机服务发送前会比对 SHA-256。Skill ZIP 只含客户端和说明，使用时仍需运行项目服务。已有源码的用户可以直接在另一个终端试用。
+**本版网页提供仓库中的 v0.2.2 固定包。** 本机服务发送前会比对 SHA-256。Skill ZIP 只含客户端和说明，使用时仍需运行项目服务。已有源码的用户可以直接在另一个终端试用。
 
 ```sh
 python3 skills/enso-watch/scripts/enso.py brief --region 香港 --layer rain --lang zh
@@ -110,18 +114,19 @@ python3 skills/enso-watch/scripts/enso.py history --region world --lang en
 python3 skills/enso-watch/scripts/enso.py lookup --id cpc-diagnosis
 ```
 
-在 macOS 或 Linux 上，可在仓库根目录用以下命令校验并安装。把 `.local/skills` 换成宿主的技能目录。升级或回退前先暂停关注，再指定目标版本的 ZIP 和对应校验值。仓库保留了 [v0.2.0 包及校验文件](releases/)。
+在 macOS 或 Linux 上，可在仓库根目录用以下命令校验并安装。把 `.local/skills` 换成宿主的技能目录。升级或回退前先暂停关注，再指定目标版本的 ZIP 和对应校验值。仓库保留了 [v0.2.0、v0.2.1 包及校验文件](releases/)。
 
 ```sh
 python3 skill_release.py --install .local/skills \
-  --archive releases/enso-watch-0.2.1.zip \
-  --sha256 5b7850a656ac2c410079182f41b187cd5806decf8e72a5ec00bd301e3e52b93c
+  --archive releases/enso-watch-0.2.2.zip \
+  --sha256 e60ee2af8d6e75bee471588deb6f068604114b767009e43bb358e66c315b65ed
 ```
 
 ## 数据与授权
 
-- **资料范围**　全球海温距平覆盖 12 个固定日期，其他图层仅展示有来源的地区记录。联网刷新可查询香港天文台观测、预报、警告及 NOAA 周指数。断网可查快照。若 Python 缺少系统证书，可安装 `certifi`。
-- **持续关注**　网页按本机规则整理简报。确认频率、截止时间并授权后才复查。每次保存一个委托，关闭页面后停止，重开时未到期的授权仍有效。命令行调度需保持前台运行。两端都可暂停、恢复或取消。
+- **资料范围**　全球海温距平覆盖 13 个固定日期，12 月 16 日、21 日为初步分析。首页分开标注日图和周中心日。联网可刷新香港观测、香港次日预报、警告及 NOAA 周指数。
+- **手动刷新**　在项目根目录运行 `python3 server.py --refresh`。用 `python3 skills/enso-watch/scripts/enso.py lookup --id nino34` 查看观测日、获取时间、有效性。断网保留最近一次有效数据，过期值不进简报。[来源与复现](docs/sources.md)。若 Python 缺少系统证书，可安装 `certifi`。
+- **持续关注**　终端定时联网需在 `authorize` 时另加 `--refresh`，见[示例](skills/enso-watch/examples/brief.md)。网页按本机规则整理简报。确认频率、截止时间并授权后才复查。每次保存一个委托，关闭页面后停止，重开时未到期的授权仍有效。命令行调度需保持前台运行。两端都可暂停、恢复或取消。
 - **隐私与判断**　个人安排留在本机。示例均为合成内容，投稿审核与撤回限本机。程序不会自动发帖、付款、联系他人或修改行程。简报不能替代当地官方预警。
 
 ## Our vision
@@ -136,19 +141,25 @@ Climate science helps explain how El Niño shifts temperatures and rainfall arou
 
 > Read AGENTS.md at https://github.com/0xmatchmaker/enso-action-commons, pick an open task, check the original source and draft one bilingual contribution. Run the checks and show me the evidence, limitations and changes. Wait for my confirmation before submitting a PR.
 
-Use **main** with Python 3.10+. The v0.2.1 archive predates these tools. Follow [AGENTS.md](AGENTS.md) or the [contribution Skill](skills/enso-contribute/SKILL.md). Run `python3 contribute.py tasks` to find a gap. Use `python3 contribute.py template pe-fisheries pe-anchovies-1972` as a starting point. Save the completed proposal to `contributions/<id>.json`. Run `python3 contribute.py check`, then `python3 contribute.py preview <id>` and the [tests](CONTRIBUTING.md#测试).
+Use the full **v0.2.2** source or a current **main** checkout with Python 3.10+. Follow [AGENTS.md](AGENTS.md) or the [contribution Skill](skills/enso-contribute/SKILL.md). Run `python3 contribute.py tasks` to find a gap. Use `python3 contribute.py template pe-fisheries pe-anchovies-1972` as a starting point. Save the completed proposal to `contributions/<id>.json`. Run `python3 contribute.py check`, then `python3 contribute.py preview <id>` and the [tests](CONTRIBUTING.md#测试).
 
 The [chlorophyll example](examples/pacific-chlorophyll-2015-10.json) came from a first-time agent working in a clean clone. The [NASA maps](https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/) compare all of October 2014 with just the first 20 days of October 2015. That distinction matters when interpreting the difference. No test PR was opened.
 
 Keep personal accounts out of Git. The contributor confirms exactly what can be shared. A human maintainer checks the source, translation, scope, permission and limits before deciding whether to merge. Proposals stay separate from the live catalogue.
 
+In the [PR template](.github/pull_request_template.md), put `AI-generated: yes` (generated), `AI-generated: assisted`, `AI-generated: no` or `AI-generated: unknown` on its own line. On a separate `Issue:` line, use the actual local issue number with a leading `#`. Leave it blank if none applies. The bot reflects the author's declaration and checks issue references. It flags missing information.
+
+New issues trigger triage. PRs run validation and the full test suite. First-time forks may need permission to start CI. The latest checks and independent code owner approval are required. Authors cannot approve their own PRs. The [maintainer](docs/maintainer.md) is scheduled for Tuesdays at 09:17 Hong Kong time. See [verification and limits](docs/acceptance.md).
+
 ## English quick start
 
-[Download the full project](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.1.zip), extract it and run `python3 server.py` from the project root with Python 3.10+. Open the [English app](http://127.0.0.1:8000/app/en.html). No cloud account or model key is required.
+[Download the full source for a published version](https://github.com/0xmatchmaker/enso-action-commons/releases), extract it and run `python3 server.py` from the project root with Python 3.10+. Open the [English app](http://127.0.0.1:8000/app/en.html). No cloud account or model key is required.
 
 Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong Kong rainfall and tell me when new observations arrive.” Review the sources and gaps before authorizing checks. The browser uses local rules and checks only while open. The Python client needs a running foreground process. Local briefs cannot replace official warnings.
 
-[Download enso-watch](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.1/enso-watch-0.2.1.zip) and verify its [SHA-256](releases/enso-watch-0.2.1.zip.sha256). The Skill requires the local service. See the [installation guide](skills/enso-watch/README.md), [examples](skills/enso-watch/examples/brief.md) and [API](contracts/README.md).
+This checkout targets [v0.2.2](docs/v0.2.2.md). The 13 fixed maps include preliminary OISST for 16 and 21 December 2026. Weekly dates are independent. Use `python3 server.py --refresh` for a manual provider check, including the Hong Kong next-day forecast. Check `coverage`, `retrieved` and `freshness` with `python3 skills/enso-watch/scripts/enso.py lookup --id nino34`. Offline data is retained and expired values are excluded from briefs. Add `--refresh` to `authorize` only for approved network checks.
+
+[Download this checkout’s enso-watch package](releases/enso-watch-0.2.2.zip) and verify its [SHA-256](releases/enso-watch-0.2.2.zip.sha256). The Skill requires the local service. See the [installation guide](skills/enso-watch/README.md), [examples](skills/enso-watch/examples/brief.md) and [API](contracts/README.md).
 
 ## 特别致谢
 

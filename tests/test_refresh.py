@@ -21,7 +21,11 @@ class Refresh(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.at = "2026-12-23T01:00:00+00:00"
+        # Keep the upgrade scenario reproducible after future snapshot releases.
+        snapshot = c.weekly_record(*parse_week(WEEK.decode()))
         for obj, key, val in (
+            (c, "WEEKLY", snapshot),
+            (c, "STATIC", [r for r in c.STATIC if r["id"] != "nino34"] + [snapshot]),
             (c, "DB", Path(tmp.name) / "data.sqlite3"),
             (c, "now", lambda: self.at),
         ):

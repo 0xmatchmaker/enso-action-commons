@@ -1,8 +1,8 @@
 ## 贡献声明 · Attribution
 
-<!-- 请将下一行改成 yes（AI 生成）、assisted（AI 辅助）或 no（未使用）。 -->
+<!-- 请将下一行改成 yes（AI 生成）、assisted（AI 辅助）、no（未使用）或 unknown（待确认）。Use yes, assisted, no or unknown. -->
 AI-generated: unknown
-<!-- 有关联时在下一行填本仓库 Issue 编号，格式为 # 加数字。不要填写 PR 编号。 -->
+<!-- 有关联时在下一行填本仓库 Issue 编号，格式为 # 加数字。没有则留空。Use a real local issue, never a PR number. Leave blank if none applies. -->
 Issue:
 
 ## 变更与缺口 · Change and gap

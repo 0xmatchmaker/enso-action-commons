@@ -4,7 +4,7 @@ description: Read current and historical ENSO records, compare local observation
 license: MIT
 compatibility: Python 3.10+ with a running ENSO Action Commons v0.2 service on loopback
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   author: ENSO Action Commons contributors
 ---
 
@@ -24,6 +24,10 @@ rain, water, eco and impact. Use `history` for research and experiences,
 `changes --cursor CURSOR` with exactly the same scope, and
 `lookup --id ID --version VERSION` to check before quoting a record.
 Omit withdrawn, expired, unreviewed or unauthorized bodies. Keep examples clearly synthetic.
+For Niño 3.4 use `lookup --id nino34`. Give the week centre (`coverage`), retrieval time
+(`retrieved`) and freshness separately. An expired value is historical context only.
+OISST maps have independent dates and may be preliminary. The Hong Kong outlook
+covers the next calendar day in Hong Kong. Check its exact date before quoting it.
 If offline, report the last successful check, gaps and uncertainty. Never substitute a nearby city.
 
 ## Explain and watch

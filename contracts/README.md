@@ -25,3 +25,7 @@ curl "http://127.0.0.1:8000/api/lookup?id=cpc-diagnosis"
 POST requests require JSON and X-ENSO set to 1. Use the browser for submit, mine, edit, pause and withdraw. The separate review command runs locally. The refresh route fetches only fixed public URLs and coalesces checks within one minute. The response channels are a local client contract, not a multi-user service boundary.
 
 [Published record schema](../core-schema/record.json) · [Language and examples](../skills/enso-watch/examples/brief.md)
+
+## Refresh and timing
+
+Use `lookup?id=nino34` to see the week centre (`coverage`), weekly anomaly (`value`), SST (`sst`, when available), acquisition (`retrieved`), local deadline (`expires`) and `freshness`. The 10-day deadline is relative to the week centre at 00:00 UTC. An unchanged valid check can move retrieval time without revising the observation. Health reports source successes and failures independently. Expiry retains retrieval time. Check freshness even when lookup returns the current version. The atlas keeps the original weekly series and daily grids alongside the refreshed record. The Hong Kong `hk-next` record expires at the start of its target day in UTC+8.

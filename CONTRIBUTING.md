@@ -21,6 +21,10 @@
 
 **确认前停在本机。** 先审阅原文、完整差异、新文件、署名和 Git 提交邮箱。本人确认哪些文件可以长期公开、目标仓库、分支与 PR 文案后再操作。未获得确认时只保留本机草稿。需要安装贡献 Skill 时，把 `skills/enso-contribute/` 复制到宿主的技能目录，仍在项目根目录运行命令。
 
+在 [PR 模板](.github/pull_request_template.md) 独立一行填写 `AI-generated: yes`（AI 生成）、`AI-generated: assisted`（辅助）、`AI-generated: no`（未用）或 `AI-generated: unknown`（待确认）。另起一行填 `Issue: #编号`，只关联确实相关的本仓库 Issue，无对应项就留空。不得填写 PR 编号或为补字段虚构 Issue。首次 Fork 可能需维护者允许启动 CI。通过检查后仍需独立 CODEOWNER 审批，作者不能自批。标注依据作者自报，缺失字段不会单独拦截合并。详见[协作流程](docs/maintainer.md)。
+
+In the PR template, use one standalone `AI-generated: yes` (generated), `AI-generated: assisted`, `AI-generated: no` or `AI-generated: unknown` declaration. Use a separate `Issue:` line with a real related local issue number prefixed by `#`. Leave it blank if none applies. Never invent a link or use a PR number. First-time forks may need permission to run CI. A code owner must independently approve the PR even after checks pass. Authors cannot approve their own PRs.
+
 以已获本人确认的个人 Fork 为例，将 `YOUR_LOGIN`、文件名和分支换成实际值。首次参与可在 GitHub 上创建个人 Fork。若本地只有上游 `origin`，用 `git remote add fork https://github.com/YOUR_LOGIN/enso-action-commons.git` 关联个人副本。核对 `fork` 指向该副本，确认暂存区没有其他文件。若准备提交的 diff 与已确认内容不同，停下来重新确认。
 
 ```sh
@@ -59,9 +63,10 @@ python3 server.py --review reject STORY_ID
 
 ## 测试
 
-每次发布先同步 `commons.py`、技能的 `SKILL.md` 和说明中的版本，再运行 `python3 skill_release.py` 生成新版本的 ZIP 与 SHA-256，保留旧版供回退。打包清单见 `skill_release.py` 的 `SKILL_FILES`。本机网页按版本提供发布包，校验失败时拒绝下载。更新 README 的版本链接和校验值后运行测试。
+每次发布先同步 `commons.py`、技能的 `SKILL.md` 和说明中的版本，再运行 `python3 skill_release.py` 生成新版本的 ZIP 与 SHA-256，保留旧版供回退。打包清单见 `skill_release.py` 的 `SKILL_FILES`。本机网页按版本提供发布包，校验失败时拒绝下载。更新 README 的版本链接和校验值后运行测试。发布前核对[真实验收范围](docs/acceptance.md)，在人工批准并合并后对 main 的同一提交复查 CI，再创建标签，核对说明、ZIP 和校验文件。
 
 ```sh
+python3 contribute.py check
 python3 -m unittest discover -s tests -v
 ```
 

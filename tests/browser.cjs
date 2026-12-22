@@ -27,15 +27,25 @@ assert(
   const click = (selector) => p.locator(selector).first().click()
   try {
     await p.goto(base + '/app/', { waitUntil: 'networkidle' })
-    await check('30.2')
-    await check('OISST · 2026-12-21 初步')
-    await check('周中心日 · 2026-12-16')
+    const { ocean, records } = await fetch(base + '/api/atlas').then((r) =>
+      r.json(),
+    )
+    const current = ocean.tiles.filter((tile) => tile.day.startsWith('20'))
+    const weekly = records.find((r) => r.id === 'nino34')
+    await check(weekly.sst.toFixed(1))
+    await check('OISST · ' + current.at(-1).day)
+    await check('周中心日 · ' + weekly.coverage)
     await click('#week-date button')
     await check('有效至 / 复查')
     await click('#close')
-    await click('[data-i="5"]')
-    await check('OISST · 2026-12-16 初步')
-    await click('[data-i="6"]')
+    for (const day of ['2026-12-16', '2026-12-21']) {
+      const idx = current.findIndex((tile) => tile.day === day)
+      assert(idx >= 0)
+      await click('[data-i="' + idx + '"]')
+      await check('OISST · ' + day + (current[idx].preliminary ? ' 初步' : ''))
+    }
+    await click('[data-time="0"]')
+    await check('OISST · ' + current.at(-1).day)
     await shot('home')
     await click('[data-time="1"]')
     await check('+2.3')
