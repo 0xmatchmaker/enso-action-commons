@@ -1,3 +1,10 @@
+## 贡献声明 · Attribution
+
+<!-- 请将下一行改成 yes（AI 生成）、assisted（AI 辅助）或 no（未使用）。 -->
+AI-generated: unknown
+<!-- 有关联时在下一行填本仓库 Issue 编号，格式为 # 加数字。不要填写 PR 编号。 -->
+Issue:
+
 ## 变更与缺口 · Change and gap
 
 <!-- 任务编号、相较已有条目的新增内容或分歧。非数据变更可写不适用。 -->

@@ -1,0 +1,38 @@
+name: Commons alerts
+on:
+  workflow_run:
+    workflows: ["Public contributions", "Commons maintainer", "Commons PR metadata"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.repository == '0xmatchmaker/enso-action-commons' &&
+      github.event.repository.visibility == 'public' &&
+      github.ref == 'refs/heads/main' &&
+      vars.COMMONS_WRITES_OFF != '1' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event != 'workflow_dispatch' &&
+        (contains(fromJSON('["failure","timed_out","action_required","startup_failure","stale"]'), github.event.workflow_run.conclusion) ||
+         (github.event.workflow_run.conclusion == 'cancelled' &&
+          github.event.workflow_run.path == '.github/workflows/contributions.yml'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    concurrency:
+      group: notice-${{ github.event.workflow_run.id || github.run_id }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Notify the owner or run a read-only self-test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m maintenance.collaboration --alerts

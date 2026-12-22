@@ -67,6 +67,8 @@ cat examples/pacific-chlorophyll-2015-10.json
 1. **本人确认。** Agent 先展示来源、证据边界、变更全文、测试结果、公开署名和目标仓库。本人明确同意后，才可将确认过的文件提交到个人 Fork 的分支，向本项目 `main` [发起 PR](CONTRIBUTING.md#提交和维护者审核)。内容变动后重新确认。真实经历只走[本机分项授权](experiences/README.md)，不进 Git。
 2. **维护者审核。** `check` 离线检查格式、任务范围、引用字段和重复项。维护者另行核对原文、双语表述、隐私、许可和不确定性，决定退修或合并。合并提案仅收录到仓库，加入应用资料库需要另行审核。
 
+**云端协作助手**　[查看 Actions](https://github.com/0xmatchmaker/enso-action-commons/actions)。在 [PR 模板](.github/pull_request_template.md) 声明 `AI-generated: yes`、`assisted`、`no` 或 `unknown`，有对应 Issue 时填 `Issue: #编号`。工作流自动运行校验和测试，补充声明与已核实的 Issue 编号。新 Issue 自动分诊，周二香港时间 09:17 巡检积压和 CI。审核请求与异常提醒通过 GitHub 发送，合并由人决定。[操作说明与停用](docs/maintainer.md)
+
 ## 快速启动
 
 在地球上回看两次厄尔尼诺，查证所在地区的观测与官方通告，再把需要持续复查的事项交给个人 Agent。每条资料可回查来源和版本，缺少本地观测时会明确提示。
