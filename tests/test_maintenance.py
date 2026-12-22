@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from maintenance import match, review, triage
+from maintenance.github import REPO
 
 NOW = datetime(2026, 12, 21, tzinfo=timezone.utc)
 SHA = "d" * 40
@@ -19,7 +20,7 @@ def issue(number=9, title="Which marine species declined off Peru?", **extra):
 
 
 def run(ident, status="failure", branch=ATTACK):
-    return dict(id=ident, conclusion=status, head_branch=branch, event="pull_request", head_sha=SHA)
+    return dict(id=ident, conclusion=status, head_branch=branch, event="pull_request", head_sha=SHA, head_repository={"id": 1})
 
 
 class Maintenance(unittest.TestCase):
@@ -28,7 +29,8 @@ class Maintenance(unittest.TestCase):
         self.sample = review.ROOT / "examples/pa-low-water-2015.json"
         self.raw = self.sample.read_bytes()
         self.files = [dict(filename="examples/" + self.sample.name, status="modified", sha=SHA)]
-        self.pr = dict(number=7, head={"sha": SHA}, state="open", base={"ref": "main"},
+        self.pr = dict(number=7, head={"sha": SHA, "ref": ATTACK, "repo": {"id": 1}}, state="open",
+                       base={"ref": "main", "repo": {"full_name": REPO}},
                        body=ATTACK, changed_files=1)
         self.requests = []
 
@@ -46,7 +48,7 @@ class Maintenance(unittest.TestCase):
         raise AssertionError("unexpected endpoint")
 
     def test_issue_routes_without_model(self):
-        for title, expected in [("Bug report", "故障"), ("更新文档", "文档"),
+        for title, expected in [("Bug report", "故障"), ("数据更新失效", "故障"), ("更新文档", "文档"),
                                 ("请核实 pe-fisheries", "现有任务"),
                                 ("Can I email x@example.org?", "敏感")]:
             note, text = triage.classify(issue(title=title), self.report.tasks)
@@ -77,6 +79,11 @@ class Maintenance(unittest.TestCase):
         self.assertIn("0/3", summary)
         for unsafe in ("untrusted-title", "::error", "touch secret", "example.org"):
             self.assertNotIn(unsafe, summary)
+
+    def test_same_sha_other_fork_is_not_evidence(self):
+        self.report.completed(dict(run(12), head_repository={"id": 2}))
+        self.assertNotIn("pulls/7", self.requests)
+        self.assertNotIn("PR #7", str(self.report.lines))
 
     def test_valid_and_invalid_evidence(self):
         self.pr["body"] = ("pa-shipping-2015 https://example.org\n" +

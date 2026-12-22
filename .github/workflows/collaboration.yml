@@ -14,9 +14,9 @@ jobs:
       github.event.repository.visibility == 'public' &&
       github.ref == 'refs/heads/main' &&
       vars.COMMONS_WRITES_OFF != '1' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.workflow_run.event == 'pull_request' &&
-        github.event.workflow_run.path == '.github/workflows/contributions.yml'))
+      github.event_name == 'workflow_run' &&
+      (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.path == '.github/workflows/contributions.yml')
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     concurrency:
@@ -32,7 +32,24 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Update the managed PR section or run a read-only self-test
+      - name: Update the managed PR section
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -m maintenance.collaboration
+
+  self-test:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == '0xmatchmaker/enso-action-commons' &&
+      github.event.repository.visibility == 'public' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 -m maintenance.collaboration

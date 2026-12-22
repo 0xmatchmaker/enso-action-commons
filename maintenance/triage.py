@@ -9,6 +9,7 @@ import re
 
 import contribute
 from maintenance.github import GitHub, URL
+from maintenance.collaboration import matches
 from maintenance.review import review
 
 SAMPLES = [
@@ -31,7 +32,7 @@ def classify(issue, tasks):
     if (contribute.CONTACT.search(text) or contribute.PHONE.search(text)
             or re.search(r"(?i)private key|password\s*[:=]|bearer\s+|密钥泄露|凭证泄露", text)):
         return "疑似敏感信息，优先人工处理，跳过模型", None
-    if re.search(r"(?i)崩溃|报错|无法启动|白屏|\b(bug|crash|error|traceback)\b", title):
+    if re.search(r"(?i)崩溃|报错|无法启动|白屏|错误|失效|故障|\b(bug|crash|error|traceback)\b", title):
         return "故障 · 核对最小复现、版本和预期结果", None
     if re.search(r"(?i)翻译|文档|错别字|\b(readme|docs?|typo|translation)\b", title):
         return "文档或翻译 · 对照两种语言和原始资料", None
@@ -135,7 +136,10 @@ class Report:
         numbers = [int(p["number"]) for p in run.get("pull_requests", [])]
         if not numbers:  # Fork workflow_run payloads can omit pull_requests.
             numbers = [int(p["number"]) for p in self.get("pulls?state=open&per_page=50")
-                       if p["head"]["sha"] == sha]
+                       if matches(p, run)]
+            if len(numbers) > 1:
+                self.lines.append("- 多个候选 PR，跳过自动关联，请人工检查。")
+                return
         if not numbers:
             self.lines.append("- 未在最近 50 个开放 PR 中定位当前提交，手动巡检可重新检查。")
         for number in numbers[:3]:

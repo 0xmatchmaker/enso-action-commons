@@ -95,6 +95,30 @@ def matches(pr, run):
             and pr["head"]["repo"]["id"] == run["head_repository"]["id"])
 
 
+def owner_notice(api, pr, run):
+    """A PR author cannot receive their own CODEOWNERS review request."""
+    if (run.get("conclusion") != "success" or pr.get("draft", True)
+            or pr["user"]["login"] != "0xmatchmaker"
+            or pr["head"]["repo"]["full_name"] != REPO
+            or not re.fullmatch("[0-9a-f]{40}", run["head_sha"])):
+        return ""
+    ident = number(pr["number"])
+    path = f"issues/{ident}/comments"
+    marker = f"<!-- commons:owner-review:{run['head_sha']} -->"
+    page = max(1, (pr["comments"] + 99) // 100)
+    recent = api(f"{path}?per_page=100&page={page}") if pr["comments"] else []
+    if any(c["user"]["login"] == BOT and marker in c["body"] for c in recent):
+        return ""
+    latest = api(f"pulls/{ident}")
+    if not matches(latest, run) or latest["draft"] or latest["comments"] != pr["comments"]:
+        return ""
+    link = f"{URL}/actions/runs/{number(run['id'])}"
+    message = (f"@0xmatchmaker PR #{ident} 的[贡献检查]({link})已通过。"
+               "请核对独立人工审核状态。作者不能批准自己的 PR。")
+    api._request("POST", path, {"body": message + "\n" + marker})
+    return " · 已提醒作者核对独立审核"
+
+
 def metadata(api, run):
     if run["event"] != "pull_request" or run["path"] != CI:
         return "跳过非贡献事件"
@@ -114,12 +138,12 @@ def metadata(api, run):
     body = pr.get("body") or ""
     updated = annotate(body, api)
     if body == updated:
-        return "标注已是最新，未重复写入"
+        return "标注已是最新，未重复写入" + owner_notice(api, pr, run)
     current = api(endpoint)
     if not matches(current, run) or current.get("body") != pr.get("body"):
         return "检查期间内容已变，交给最新事件处理"
     api._request("PATCH", endpoint, {"body": updated})
-    return f"PR #{candidates[0]} 已更新标注"
+    return f"PR #{candidates[0]} 已更新标注" + owner_notice(api, current, run)
 
 
 def alerts(api, run):

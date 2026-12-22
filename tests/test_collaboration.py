@@ -91,6 +91,38 @@ class Collaboration(unittest.TestCase):
         agent.metadata(api, RUN)
         api._request.assert_not_called()
 
+    def test_owner_review_notice_only_after_success_and_no_duplicate(self):
+        self.pr.update(user={"login": "0xmatchmaker"}, draft=False, comments=0)
+        self.pr["head"]["repo"]["full_name"] = agent.REPO
+        self.pr["body"] = agent.annotate(self.pr["body"], self.api)
+        run = dict(RUN, conclusion="success")
+        agent.metadata(self.api, run)
+        method, path, body = self.api._request.call_args.args
+        self.assertEqual((method, path), ("POST", "issues/17/comments"))
+        self.assertIn("@0xmatchmaker", body["body"])
+        self.assertIn(agent.URL + "/actions/runs/23", body["body"])
+        self.assertNotIn("untrusted", body["body"])
+        pr = dict(self.pr, comments=1)
+        comment = dict(body, user={"login": agent.BOT})
+        api = Mock(return_value=[comment])
+        self.assertEqual(agent.owner_notice(api, pr, run), "")
+        api._request.assert_not_called()
+
+    def test_no_owner_notice_for_other_authors_forks_drafts_or_stale_heads(self):
+        run = dict(RUN, conclusion="success")
+        self.pr.update(user={"login": "0xmatchmaker"}, draft=False, comments=0)
+        self.pr["head"]["repo"]["full_name"] = agent.REPO
+        for change in (dict(draft=True), dict(user={"login": "contributor"}),
+                       dict(head={"repo": {"full_name": "another/fork"}})):
+            self.assertEqual(agent.owner_notice(self.api, dict(self.pr, **change), run), "")
+        for status in ("failure", None, "cancelled"):
+            agent.owner_notice(self.api, self.pr, dict(run, conclusion=status))
+        self.api.assert_not_called()
+        self.api._request.assert_not_called()
+        api = Mock(return_value=dict(self.pr, head=dict(self.pr["head"], sha="b"*40)))
+        agent.owner_notice(api, self.pr, run)
+        api._request.assert_not_called()
+
     def test_alert_is_fixed_and_scoped(self):
         api = Mock(return_value=[])
         agent.alerts(api, RUN)
@@ -144,6 +176,11 @@ class Collaboration(unittest.TestCase):
             if name in ("alerts", "collaboration"):
                 self.assertIn("ref: ${{ github.sha }}", text)
                 self.assertEqual(text.count(": write"), 1)
+                write_job, manual = text.split("  self-test:")
+                self.assertIn("github.event_name == 'workflow_run'", write_job)
+                self.assertIn("github.event_name == 'workflow_dispatch'", manual)
+                self.assertNotIn(": write", manual)
+                self.assertNotIn("github.token", manual)
             else:
                 self.assertNotIn(": write", text)
 
