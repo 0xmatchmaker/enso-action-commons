@@ -264,9 +264,23 @@ html:lang(en) h1 {
   letter-spacing: 0.01em;
   max-width: 410px;
 }
-.metrics {
+#week-date {
   display: flex;
-  margin: clamp(24px, 4.1vh, 46px) 0;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  top: calc(100% + 5px);
+  color: var(--soft);
+  white-space: nowrap;
+}
+#week-date button {
+  display: inline-flex;
+  align-items: center;
+}
+.metrics {
+  position: relative;
+  display: flex;
+  margin: clamp(24px, 4.1vh, 46px) 0 42px;
   gap: clamp(23px, 2.45vw, 44px);
   align-items: center;
 }
@@ -1092,7 +1106,7 @@ dd {
     bottom: 15px;
   }
   .metrics {
-    margin: 21px 0;
+    margin: 21px 0 40px;
     order: 2;
     gap: 28px;
   }

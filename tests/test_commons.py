@@ -83,7 +83,12 @@ class Acceptance(unittest.TestCase):
         self.assertGreaterEqual(len([r for r in d["records"] if r.get("synthetic")]), 3)
         days = {v[0] for v in d["ocean"]["series"]}
         for tile in d["ocean"]["tiles"]:
-            self.assertIn(tile["day"], days)
+            self.assertTrue(
+                any(day <= tile["day"] and day[:2] == tile["day"][:2] for day in days)
+            )
+            self.assertEqual(
+                tile["preliminary"], tile["url"].endswith("_preliminary.nc")
+            )
             self.assertEqual(
                 (c.ROOT / "app" / "tiles" / (tile["day"] + ".bin")).stat().st_size,
                 1440 * 720,

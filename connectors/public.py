@@ -3,7 +3,6 @@
 from datetime import datetime, timedelta, timezone
 from urllib.request import urlopen
 import json
-import re
 import threading
 import ssl
 
@@ -14,6 +13,7 @@ except ImportError:
 import concurrent.futures
 
 import commons as c
+from connectors.weekly import parse_week
 
 LOCK = threading.Lock()
 HK = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType="
@@ -24,7 +24,10 @@ def fetch(url):
     if certifi:
         context.load_verify_locations(certifi.where())
     with urlopen(url, timeout=12, context=context) as response:
-        return response.read(1_000_000)
+        data = response.read(1_000_001)
+        if len(data) > 1_000_000:
+            raise ValueError("oversized source")
+        return data
 
 
 def utc(ts, hours):
@@ -35,23 +38,10 @@ def utc(ts, hours):
 
 def read_source(name):
     if name == "weekly":
-        last = fetch(c.SOURCES[name]["url"]).decode().strip().splitlines()[-1]
-        day = datetime.strptime(last[:10].strip(), "%d%b%Y").date().isoformat()
-        value = float(re.findall(r"-?\d+\.\d", last[10:])[5])
-        if day < c.last_day:
-            raise ValueError("regression")
-        if day == c.last_day and value == c.value:
-            return []
-        return [
-            dict(
-                c.STATIC[-1],
-                coverage=day,
-                value=value,
-                expires=utc(day + "T00:00:00+00:00", 240),
-                zh=f"Niño 3.4 当周海温距平 {value:+.1f}°C。",
-                en=f"Weekly Niño 3.4 anomaly {value:+.1f}°C.",
-            )
-        ]
+        lines = fetch(c.SOURCES[name]["url"]).decode("ascii").strip().splitlines()
+        if not lines:
+            raise ValueError("empty weekly table")
+        return [c.weekly_record(*parse_week(lines[-1]))]
     d = json.loads(fetch(c.SOURCES[name]["url"]))
     common = dict(region="hk", source=name, basis="HKO", unit="°C")
     if name == "live":
@@ -89,8 +79,19 @@ def read_source(name):
             ),
         ]
     if name == "outlook":
-        f = d["weatherForecast"][0]
-        day = datetime.strptime(f["forecastDate"], "%Y%m%d").date().isoformat()
+        hk = timezone(timedelta(hours=8))
+        tomorrow = datetime.fromisoformat(c.now().replace("Z", "+00:00")).astimezone(
+            hk
+        ).date() + timedelta(days=1)
+        matches = [
+            f
+            for f in d["weatherForecast"]
+            if f["forecastDate"] == tomorrow.strftime("%Y%m%d")
+        ]
+        if len(matches) != 1:
+            raise ValueError("missing or ambiguous Hong Kong next-day forecast")
+        f = matches[0]
+        day = tomorrow.isoformat()
         lo, hi = f["forecastMintemp"]["value"], f["forecastMaxtemp"]["value"]
         return [
             dict(
@@ -100,7 +101,7 @@ def read_source(name):
                 layer="land",
                 coverage=day,
                 published=d["updateTime"],
-                expires=utc(day + "T00:00:00+08:00", 24),
+                expires=utc(day + "T00:00:00+08:00", 0),
                 zh=f"天文台预计 {day} 气温 {lo} 至 {hi}°C。",
                 en=f"HKO expects {lo}–{hi}°C on {day}.",
             )
@@ -150,6 +151,14 @@ def read_source(name):
     return result
 
 
+def valid_week(records, prior, checked):
+    if len(records) != 1 or records[0].get("id") != "nino34":
+        return False
+    r = records[0]
+    floor = max(c.WEEKLY["coverage"], prior.get("nino34", {}).get("coverage", ""))
+    return floor <= r["coverage"] <= checked[:10] and checked < r["expires"]
+
+
 def refresh(names=("live", "outlook", "warning", "weekly"), force=False):
     with LOCK:
         with c.connection() as db:
@@ -168,12 +177,7 @@ def refresh(names=("live", "outlook", "warning", "weekly"), force=False):
                 try:
                     records = job.result()
                 except Exception:
-                    with c.connection() as db:
-                        db.execute(
-                            "insert into health values(?,null,?) on conflict(source) do update set failed=excluded.failed",
-                            (name, c.now()),
-                        )
-                    continue
+                    records = None
                 with c.connection() as db:
                     prior = {
                         r["id"]: r
@@ -183,6 +187,16 @@ def refresh(names=("live", "outlook", "warning", "weekly"), force=False):
                         )
                         if r["source"] == name
                     }
+                    checked = c.now()
+                    if records is None or (
+                        name == "weekly" and not valid_week(records, prior, checked)
+                    ):
+                        db.execute(
+                            "insert into health values(?,null,?) on conflict(source) do update set failed=excluded.failed",
+                            (name, checked),
+                        )
+                        c.expire(db)
+                        continue
                     if name == "warning":
                         for rid, prev in prior.items():
                             if not prev.get("expired") and not any(
@@ -191,26 +205,20 @@ def refresh(names=("live", "outlook", "warning", "weekly"), force=False):
                                 c.update(db, dict(prev, expired=True), kind="expired")
                     for r in records:
                         prev = prior.get(r["id"])
-                        if (
-                            prev
-                            and name == "weekly"
-                            and prev["coverage"] > r["coverage"]
-                        ):
-                            continue
-                        if (
+                        if (name == "weekly" and prev == r) or (
                             name == "warning"
                             and prev
                             and dict(prev, expires=r["expires"]) == r
                         ):
                             db.execute(
                                 "update catalogue set body=?,retrieved=? where id=?",
-                                (c.dump(r), c.now(), r["id"]),
+                                (c.dump(r), checked, r["id"]),
                             )
                         else:
-                            c.update(db, r)
+                            c.update(db, r, checked)
                     db.execute(
                         "insert or replace into health values(?,?,null)",
-                        (name, c.now()),
+                        (name, checked),
                     )
                     c.expire(db)
         with c.connection() as db:

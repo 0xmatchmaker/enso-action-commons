@@ -45,8 +45,10 @@ def read(name):
 
 REGIONS, SOURCES, OCEAN = map(read, ["regions", "sources", "ocean"])
 STATIC = read("atlas") + read("history") + read("examples")
+SNAPSHOT_TIMES = {"nino34": OCEAN["weekly_retrieved"]}
 for tile in OCEAN["tiles"]:
     day = tile["day"]
+    SNAPSHOT_TIMES["oisst-" + day] = tile.get("retrieved", RETRIEVED)
     SOURCES[day] = dict(
         name="NOAA NCEI · OISST v2.1", url=tile["url"], published=None, cadence="daily"
     )
@@ -66,9 +68,11 @@ for tile in OCEAN["tiles"]:
             grid="/app/tiles/" + day + ".bin",
         )
     )
-last_day, value, sst = OCEAN["series"][-1]
-STATIC.append(
-    dict(
+
+
+def weekly_record(day, value, sst):
+    centre = datetime.fromisoformat(day + "T00:00:00+00:00")
+    return dict(
         id="nino34",
         type="observed",
         region="pacific",
@@ -76,13 +80,17 @@ STATIC.append(
         source="weekly",
         zh=f"Niño 3.4 当周海温距平 {value:+.1f}°C。",
         en=f"Weekly Niño 3.4 anomaly {value:+.1f}°C.",
-        coverage=last_day,
+        coverage=day,
+        sst=sst,
         unit="°C",
         basis="1991–2020",
         value=value,
-        expires="2026-12-26T00:00:00Z",
+        expires=(centre + timedelta(days=10)).isoformat(timespec="seconds"),
     )
-)
+
+
+WEEKLY = weekly_record(*OCEAN["series"][-1])
+STATIC.append(WEEKLY)
 
 
 def now():
@@ -145,13 +153,21 @@ def init():
             existing = db.execute(
                 "select body from catalogue where id=?", (rec["id"],)
             ).fetchone()
-            if not existing:
-                update(db, rec, RETRIEVED)
-            elif rec["id"] != "nino34":
+            stamp = SNAPSHOT_TIMES.get(rec["id"], RETRIEVED)
+            if existing:
                 prev = json.loads(existing["body"])
+                if rec["id"] == "nino34":
+                    # Preserve later observations and same-week live corrections.
+                    if prev["coverage"] > rec["coverage"] or (
+                        prev["coverage"] == rec["coverage"]
+                        and (prev["value"] != rec["value"] or "sst" in prev)
+                    ):
+                        continue
                 prev.pop("expired", None)
-                if prev != rec:
-                    update(db, rec)
+                if prev == rec:
+                    continue
+            update(db, rec, stamp)
+        expire(db)
 
 
 def event(db, r, version, kind, previous=None, stamp=None, channels="web,agent"):
@@ -186,7 +202,12 @@ def update(db, r, stamp=None, kind=None):
     version = tag([r, stamp, old["version"] if old else ""])
     db.execute(
         "insert or replace into catalogue values(?,?,?,?)",
-        (r["id"], dump(r), version, stamp),
+        (
+            r["id"],
+            dump(r),
+            version,
+            old["retrieved"] if old and kind == "expired" else stamp,
+        ),
     )
     event(db, r, version, kind or ("revised" if old else "new"), prev, stamp)
     return True
@@ -205,7 +226,17 @@ def expire(db):
         "select * from catalogue where body like '%expires%'"
     ).fetchall():
         r = json.loads(row["body"])
-        if r.get("expires") and r["expires"] <= now() and not r.get("expired"):
+        if not r.get("expires") or r.get("expired"):
+            continue
+        # Old snapshots used Z. Compare instants, including the exact boundary.
+        deadline = datetime.fromisoformat(r["expires"].replace("Z", "+00:00"))
+        if deadline.tzinfo is None:
+            deadline = deadline.replace(tzinfo=timezone.utc)
+        if r["id"] == "hk-next":
+            deadline = min(
+                deadline, datetime.fromisoformat(r["coverage"] + "T00:00:00+08:00")
+            )
+        if deadline <= datetime.fromisoformat(now().replace("Z", "+00:00")):
             update(db, dict(r, expired=True), kind="expired")
 
 

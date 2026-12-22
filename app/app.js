@@ -66,7 +66,7 @@ export const state = {
   records: [],
   layer: 'sea',
   old: false,
-  idx: 5,
+  idx: null,
 }
 export const place = (id) => state.regions.find((r) => r.id === id)
 export const options = (obj, value) =>
@@ -135,7 +135,7 @@ export function record(r, channel = 'web') {
   if (channel !== 'agent') channel = 'web'
   const expired =
     r.freshness === 'expired' ||
-    (r.expires && Date.parse(r.expires) < Date.now())
+    (r.expires && Date.parse(r.expires) <= Date.now())
   return `<article class="record"><div class="row"><small>${e(types[r.type])} · ${e(place(r.region)?.[lang])}</small>${r.synthetic ? `<b class="badge">${t('合成示例', 'Synthetic')}</b>` : ''}${expired ? `<b class="badge warn">${t('已过期', 'Expired')}</b>` : ''}</div>
  <p>${e(r[lang] || r.zh || r.en)}</p>${r.original && !expired ? `<details><summary>${t('官方原文', 'Official statement')}</summary><p>${e(r.original)}</p>${e(r.effective)} → ${e(r.until || t('官方未注明结束时间', 'No published expiry'))}</details>` : ''}
  <div class="meta">${e(r.coverage)}${r.unit && r.unit !== '—' ? ' · ' + e(r.unit) : ''}${r.basis && r.basis !== '—' ? ' · ' + e(r.basis) : ''} · ${link(r.url, r.publisher)}</div>
@@ -205,7 +205,7 @@ function home() {
     `<button class="eyebrow" data-ref="cpc-diagnosis" data-v="${diagnosis.version}"><i></i>${t('太平洋观测', 'PACIFIC OBSERVATORY')}<span>/</span> NOAA CPC ${icon('info', 14)}</button>
  <h1>${t('厄尔尼诺', 'El Niño')}</h1>
  <p class="lead"></p>
- <div class="metrics"><div id="weekly"></div><div id="reading"></div></div>
+ <div class="metrics"><div id="weekly"></div><div id="reading"></div><small id="week-date"></small></div>
  <form id="ask"><label for="goal">${icon('ai', 19)} ${t('让个人 Agent 持续关注', 'Ask your personal Agent')}</label>
  <div class="compose"><textarea id="goal" rows="2" maxlength="350" placeholder="${t('关注香港的降雨，周五接孩子前提醒我。', 'Watch Hong Kong rainfall before school pickup on Friday.')}"></textarea><button aria-label="${t('生成简报', 'Create brief')}" class="primary square">${icon('next', 22)}</button></div>
  </form><div class="under"><button id="try">${t('试试示例', 'Try example')} ↗</button><a href="#skill">${icon('download', 15)} ${t('安装', 'Install')} enso-watch</a></div>`
@@ -256,9 +256,22 @@ function renderView() {
   const tiles = state.ocean.tiles.filter((r) =>
     r.day.startsWith(state.old ? '19' : '20'),
   )
+  state.idx ??= tiles.length - 1
   const tile = tiles[state.idx],
     day = tile.day
-  const [, value, sst] = state.ocean.series.find(([d]) => d === day)
+  // The latest view can receive a new weekly observation before the next daily map.
+  const latest = !state.old && state.idx === tiles.length - 1
+  const live = state.records.find((r) => r.id === 'nino34')
+  const [week, value, sst] = latest
+    ? [live.coverage, live.value, live.sst]
+    : state.ocean.series.filter(([d]) => d <= day).at(-1)
+  const expired =
+    latest &&
+    (live.freshness === 'expired' || Date.parse(live.expires) <= Date.now())
+  const weekLabel = t('周中心日', 'Week centred on') + ' · ' + week
+  $('#week-date').innerHTML = latest
+    ? `<button data-ref="nino34" data-v="${e(live.version)}">${e(weekLabel)} ${icon('info', 13)}</button>${expired ? `<b class="badge warn">${t('已过期', 'Expired')}</b>` : ''}`
+    : e(weekLabel)
   $('.lead').textContent = state.old
     ? t(
         '回看 1997–98 年的海温变化，了解当时哪些地区经历了干旱和洪涝。',
@@ -269,7 +282,7 @@ function renderView() {
         'On 10 December 2026, NOAA reported ongoing El Niño conditions. What does that mean for your region?',
       )
   $('#weekly').innerHTML =
-    `<div class="metric">${sst.toFixed(1)}<em> °C</em></div>${link(state.sources.weekly.url, 'Niño 3.4 · ' + t('周海温', 'Weekly SST'))}`
+    `<div class="metric">${sst?.toFixed(1) ?? '—'}<em> °C</em></div>${link(state.sources.weekly.url, 'Niño 3.4 · ' + t('周海温', 'Weekly SST'))}`
 
   $('#reading').innerHTML =
     `<div class="metric orange">${value > 0 ? '+' : ''}${value.toFixed(1)}<em> °C</em></div>${link(state.sources.weekly.url, 'Niño 3.4 · ' + t('周距平', 'Weekly anomaly'))}`
@@ -310,12 +323,12 @@ function renderView() {
   $('#timeline').innerHTML =
     `<div class="period"><button class="${!state.old ? 'selected' : ''}" data-time="0">${t('当前事件', 'Current')}</button><button class="${state.old ? 'selected' : ''}" data-time="1">1997–98</button></div>
  <button id="play" class="circle" aria-label="${t('播放或暂停', 'Play or pause')}">${icon(playTimer ? 'pause' : 'play')}</button>
- <div class="rail" style="--step:${state.idx * 20}%">${tiles.map(({ day }, i) => `<button class="${i === state.idx ? 'current' : ''}" data-i="${i}" title="${day}"><i></i><span>${day.slice(0, 7).replace('-', '.')}</span></button>`).join('')}</div>
+ <div class="rail" style="--step:${(state.idx * 100) / Math.max(1, tiles.length - 1)}%">${tiles.map(({ day }, i) => `<button class="${i === state.idx ? 'current' : ''}" data-i="${i}" title="${day}"><i></i><span>${state.old ? day.slice(0, 7).replace('-', '.') : day.slice(5).replace('-', '.')}</span></button>`).join('')}</div>
  <a class="compare" href="#history">${t('历史对照', 'Compare')} ${icon('next', 16)}</a>`
   bind('[data-time]', (b) => {
     stop()
     state.old = b.dataset.time === '1'
-    state.idx = state.old ? 3 : 5
+    state.idx = state.old ? 3 : null
     renderView()
   })
   bind('[data-i]', (b) => {
