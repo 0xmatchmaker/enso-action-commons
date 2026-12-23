@@ -85,7 +85,10 @@ def ci_history(runs):
 
 def review_gate(rules):
     # /rules/branches/main returns active rules only. Bypass actors need separate admin review.
-    required = contribute.read(contribute.ROOT / ".github/main-review.ruleset.json")["rules"]
+    required = [
+        rule for policy in ("review", "integrity")
+        for rule in contribute.read(contribute.ROOT / f".github/main-{policy}.ruleset.json")["rules"]
+    ]
     for rule in required:
         eligible = [item.get("parameters", {}) for item in rules if item["type"] == rule["type"]]
         if rule["type"] == "pull_request":
@@ -96,6 +99,7 @@ def review_gate(rules):
         elif rule["type"] == "required_status_checks":
             check = rule["parameters"]["required_status_checks"][0]
             if not any(p.get("strict_required_status_checks_policy")
+                       and not p.get("do_not_enforce_on_create", False)
                        and check in p.get("required_status_checks", []) for p in eligible):
                 return False
         elif not eligible:
@@ -150,7 +154,7 @@ class Report:
         if self.gate_missing:
             self.lines.append("**告警** · main 未检出完整的人工审批和 CI 规则，请核对仓库 Rulesets。")
         else:
-            self.lines.append("main 已检出代码所有者审批及 CI 要求。管理员需另查绕过名单与所有者身份。")
+            self.lines.append("main 已检出审批、CI、禁止强推及删除规则。请另查豁免名单，预期仅审核规则允许管理员豁免。")
 
     def scan(self, scheduled):
         items = self.get("issues?state=open&sort=updated&direction=desc&per_page=50")

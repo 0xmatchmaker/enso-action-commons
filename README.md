@@ -12,7 +12,7 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 我们希望把科学观测和各地的亲历经验联系起来，让每个人在做决定时都能借鉴他人在相似处境下的经验。我们相信，从一场全球性事件出发，可以逐渐生长出成千上万条通往个人日常生活的路径。
 
-[v0.2.2 变更说明](docs/v0.2.2.md) · [已发布版本与完整源码](https://github.com/0xmatchmaker/enso-action-commons/releases) · [本分支 enso-watch 包](releases/enso-watch-0.2.2.zip) · [SHA-256](releases/enso-watch-0.2.2.zip.sha256)
+[v0.2.2 变更说明](docs/v0.2.2.md) · [v0.2.2 发布页](https://github.com/0xmatchmaker/enso-action-commons/releases/tag/v0.2.2) · [完整源码](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.2.zip) · [enso-watch 下载](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.2/enso-watch-0.2.2.zip) · [SHA-256](releases/enso-watch-0.2.2.zip.sha256)
 
 本页对应当前源码。正式版本以 GitHub Releases 中的标签为准。[查看验证范围和未完成项](docs/acceptance.md)。
 
@@ -71,7 +71,7 @@ cat examples/pacific-chlorophyll-2015-10.json
 
 **提交声明**　在 [PR 模板](.github/pull_request_template.md) 中单独写一行 `AI-generated: yes`（AI 生成）、`AI-generated: assisted`（AI 辅助）、`AI-generated: no`（未使用）或 `AI-generated: unknown`（待确认）。另起一行写 `Issue: #编号`，只填实际相关的本仓库 Issue。没有就留空。助手按作者声明标注，缺项会提示补充。
 
-**云端协作**　新 Issue 触发分诊。PR 触发离线校验和完整单测。首次 Fork 可能需先获准运行 CI。合并需要最新检查通过及独立 CODEOWNER 审批，作者不能自批。周二香港时间 09:17 计划巡检。查看[维护与通知](docs/maintainer.md)及[实测记录](docs/acceptance.md)。
+**云端协作**　新 Issue 触发分诊。PR 触发离线校验和完整单测。首次 Fork 可能需先获准运行 CI。非管理员更新 main 需要 PR 和独立 CODEOWNER 审批，作者不能自批。仓库管理员可免 PR 直推，仍需先让同一提交通过 CI。周二香港时间 09:17 计划巡检。查看[维护与通知](docs/maintainer.md)及[实测记录](docs/acceptance.md)。
 
 ## 快速启动
 
@@ -80,7 +80,7 @@ cat examples/pacific-chlorophyll-2015-10.json
 首次试用请下载完整项目。需要 Python 3.10 或以上，浏览器和命令行客户端共用本地服务。使用 Git 可直接运行以下命令。
 
 ```sh
-git clone --depth 1 https://github.com/0xmatchmaker/enso-action-commons.git
+git clone --depth 1 --branch v0.2.2 https://github.com/0xmatchmaker/enso-action-commons.git
 cd enso-action-commons
 python3 server.py
 ```
@@ -149,17 +149,17 @@ Keep personal accounts out of Git. The contributor confirms exactly what can be 
 
 In the [PR template](.github/pull_request_template.md), put `AI-generated: yes` (generated), `AI-generated: assisted`, `AI-generated: no` or `AI-generated: unknown` on its own line. On a separate `Issue:` line, use the actual local issue number with a leading `#`. Leave it blank if none applies. The bot reflects the author's declaration and checks issue references. It flags missing information.
 
-New issues trigger triage. PRs run validation and the full test suite. First-time forks may need permission to start CI. The latest checks and independent code owner approval are required. Authors cannot approve their own PRs. The [maintainer](docs/maintainer.md) is scheduled for Tuesdays at 09:17 Hong Kong time. See [verification and limits](docs/acceptance.md).
+New issues trigger triage. PRs run validation and the full test suite. First-time forks may need permission to start CI. Non-admin updates to main require a PR and independent code owner approval. Authors cannot approve their own PRs. Repository admins can push directly after CI passes on the exact commit. The [maintainer](docs/maintainer.md) is scheduled for Tuesdays at 09:17 Hong Kong time. See [verification and limits](docs/acceptance.md).
 
 ## English quick start
 
-[Download the full source for a published version](https://github.com/0xmatchmaker/enso-action-commons/releases), extract it and run `python3 server.py` from the project root with Python 3.10+. Open the [English app](http://127.0.0.1:8000/app/en.html). No cloud account or model key is required.
+[Download the full v0.2.2 source](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.2.zip), extract it and run `python3 server.py` from the project root with Python 3.10+. Open the [English app](http://127.0.0.1:8000/app/en.html). No cloud account or model key is required.
 
 Select **Regions** and refresh Hong Kong’s public sources. Try “Watch Hong Kong rainfall and tell me when new observations arrive.” Review the sources and gaps before authorizing checks. The browser uses local rules and checks only while open. The Python client needs a running foreground process. Local briefs cannot replace official warnings.
 
 This checkout targets [v0.2.2](docs/v0.2.2.md). The 13 fixed maps include preliminary OISST for 16 and 21 December 2026. Weekly dates are independent. Use `python3 server.py --refresh` for a manual provider check, including the Hong Kong next-day forecast. Check `coverage`, `retrieved` and `freshness` with `python3 skills/enso-watch/scripts/enso.py lookup --id nino34`. Offline data is retained and expired values are excluded from briefs. Add `--refresh` to `authorize` only for approved network checks.
 
-[Download this checkout’s enso-watch package](releases/enso-watch-0.2.2.zip) and verify its [SHA-256](releases/enso-watch-0.2.2.zip.sha256). The Skill requires the local service. See the [installation guide](skills/enso-watch/README.md), [examples](skills/enso-watch/examples/brief.md) and [API](contracts/README.md).
+[Download enso-watch v0.2.2](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.2/enso-watch-0.2.2.zip) and verify its [SHA-256](releases/enso-watch-0.2.2.zip.sha256). The Skill requires the local service. See the [installation guide](skills/enso-watch/README.md), [examples](skills/enso-watch/examples/brief.md) and [API](contracts/README.md).
 
 ## 特别致谢
 

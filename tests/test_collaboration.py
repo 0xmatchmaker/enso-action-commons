@@ -149,22 +149,41 @@ class Collaboration(unittest.TestCase):
             else:
                 self.assertEqual(api._request.call_args.args[:2], ("POST", "issues/8/comments"))
 
-    def test_no_bypass_and_stale_reviews_blocked(self):
-        policy = json.loads((ROOT / ".github/main-review.ruleset.json").read_text())
-        self.assertEqual(policy["enforcement"], "active")
-        self.assertEqual(policy["bypass_actors"], [])
-        self.assertEqual(policy["conditions"]["ref_name"], {"include": ["refs/heads/main"], "exclude": []})
+    def test_only_admins_can_skip_review_and_nobody_can_skip_integrity(self):
+        review = json.loads((ROOT / ".github/main-review.ruleset.json").read_text())
+        common = json.loads((ROOT / ".github/main-integrity.ruleset.json").read_text())
+        for policy in (review, common):
+            self.assertEqual(policy["enforcement"], "active")
+            self.assertEqual(policy["target"], "branch")
+            self.assertEqual(policy["conditions"]["ref_name"], {"include": ["refs/heads/main"], "exclude": []})
+        self.assertEqual(review["bypass_actors"], [
+            {"actor_type": "RepositoryRole", "actor_id": 5, "bypass_mode": "always"}
+        ])
+        self.assertEqual([r["type"] for r in review["rules"]], ["pull_request"])
+        self.assertEqual(common["bypass_actors"], [])
+        self.assertCountEqual([r["type"] for r in common["rules"]],
+                              ["required_status_checks", "non_fast_forward", "deletion"])
         self.assertIn("* @0xmatchmaker", (ROOT / ".github/CODEOWNERS").read_text().splitlines())
-        self.assertTrue(review_gate(policy["rules"]))
+        rules = review["rules"] + common["rules"]
+        self.assertTrue(review_gate(rules))
         self.assertFalse(review_gate([]))
+        for i in range(len(rules)):
+            self.assertFalse(review_gate(rules[:i] + rules[i+1:]))
         for key in ("require_code_owner_review", "dismiss_stale_reviews_on_push",
                     "require_last_push_approval", "required_approving_review_count"):
-            rules = deepcopy(policy["rules"])
-            rules[0]["parameters"][key] = 0
-            self.assertFalse(review_gate(rules))
-        rules = deepcopy(policy["rules"])
-        rules[1]["parameters"]["required_status_checks"][0]["integration_id"] = 12345
+            changed = deepcopy(rules)
+            changed[0]["parameters"][key] = 0
+            self.assertFalse(review_gate(changed))
+        check = next(r["parameters"] for r in rules if r["type"] == "required_status_checks")
+        self.assertEqual(check["required_status_checks"], [{"context": "check", "integration_id": 15368}])
+        check["required_status_checks"][0]["integration_id"] = 12345
         self.assertFalse(review_gate(rules))
+
+    def test_direct_push_checks_same_code_on_staging_and_main(self):
+        workflow = (ROOT / ".github/workflows/contributions.yml").read_text()
+        self.assertIn("branches: [main, 'admin-check/**']", workflow)
+        self.assertIn("python3 contribute.py check", workflow)
+        self.assertIn("python3 -m unittest discover -s tests -v", workflow)
 
     def test_no_privileged_pr_checkout_or_repository_write(self):
         for name in ("alerts", "collaboration", "maintainer", "contributions"):

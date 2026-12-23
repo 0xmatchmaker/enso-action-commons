@@ -3,7 +3,8 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, edited, ready_for_review]
   push:
-    branches: [main]
+    # Run the required check on the exact commit before a fast-forward to main.
+    branches: [main, 'admin-check/**']
 
 permissions:
   contents: read
