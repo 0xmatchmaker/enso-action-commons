@@ -12,6 +12,7 @@ CI = ".github/workflows/contributions.yml"
 WATCHED = {CI, ".github/workflows/maintainer.yml", ".github/workflows/collaboration.yml"}
 BOT = "github-actions[bot]"
 ALERT = "<!-- commons:alerts:v1 -->"
+ALERT_TITLE = "维护提醒 · GitHub Actions 异常"
 START = "<!-- commons:metadata:v1 -->"
 END = "<!-- /commons:metadata -->"
 ATTRIBUTION = {
@@ -146,6 +147,26 @@ def metadata(api, run):
     return f"PR #{candidates[0]} 已更新标注" + owner_notice(api, current, run)
 
 
+def alert_marker(ident):
+    return f"<!-- commons:run:{ident} -->"
+
+
+def alert_text(ident):
+    return (f"@0xmatchmaker 请检查异常运行 [Actions #{ident}]({URL}/actions/runs/{ident})。\n"
+            + alert_marker(ident))
+
+
+def is_alert_issue(issue):
+    """Recognize the exact alert template before checking for phone numbers."""
+    author = issue.get("user") or {}
+    if (author.get("login") != BOT or author.get("type") != "Bot"
+            or issue.get("title") != ALERT_TITLE or "pull_request" in issue):
+        return False
+    body = (issue.get("body") or "").replace("\r\n", "\n")
+    match = re.search(r"<!-- commons:run:([1-9][0-9]{0,19}) -->\Z", body)
+    return match is not None and body == ALERT + "\n" + alert_text(int(match[1]))
+
+
 def alerts(api, run):
     status = run["conclusion"]
     eligible = status in {"failure", "timed_out", "action_required", "startup_failure", "stale"}
@@ -154,13 +175,13 @@ def alerts(api, run):
     if run["path"] not in WATCHED or run["event"] == "workflow_dispatch":
         return "跳过未订阅流程及手动演练"
     ident = number(run["id"])
-    marker = f"<!-- commons:run:{ident} -->"
-    text = f"@0xmatchmaker 请检查异常运行 [Actions #{ident}]({URL}/actions/runs/{ident})。\n{marker}"
+    marker = alert_marker(ident)
+    text = alert_text(ident)
     rows = api("issues?state=open&creator=github-actions%5Bbot%5D&per_page=50")
     ticket = next((item for item in rows if item["user"]["login"] == BOT and
                    "pull_request" not in item and (item.get("body") or "").startswith(ALERT)), None)
     if ticket is None:
-        api._request("POST", "issues", {"title": "维护提醒 · GitHub Actions 异常", "body": ALERT + "\n" + text})
+        api._request("POST", "issues", {"title": ALERT_TITLE, "body": ALERT + "\n" + text})
     else:
         path = f"issues/{number(ticket['number'])}/comments"
         page = max(1, (ticket["comments"] + 99) // 100)

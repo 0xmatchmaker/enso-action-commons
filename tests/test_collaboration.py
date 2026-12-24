@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock
 
 from maintenance import collaboration as agent
-from maintenance.triage import review_gate
+from maintenance.triage import classify, review_gate
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = "a" * 40
@@ -122,6 +122,33 @@ class Collaboration(unittest.TestCase):
         api = Mock(return_value=dict(self.pr, head=dict(self.pr["head"], sha="b"*40)))
         agent.owner_notice(api, self.pr, run)
         api._request.assert_not_called()
+
+    def generated_ticket(self):
+        api = Mock(return_value=[])
+        agent.alerts(api, dict(RUN, id=12345678901))
+        return dict(api._request.call_args.args[2], user={"login": agent.BOT, "type": "Bot"})
+
+    def test_triage_routes_generated_alert_without_treating_run_id_as_phone(self):
+        ticket = self.generated_ticket()
+        for body in (ticket["body"], ticket["body"].replace("\n", "\r\n")):
+            note, sample = classify(dict(ticket, body=body), {})
+            self.assertIn("维护提醒", note)
+            self.assertIsNone(sample)
+
+    def test_triage_keeps_privacy_checks_for_copied_or_edited_alerts(self):
+        ticket = self.generated_ticket()
+        body = ticket["body"]
+        for change in (dict(user={"login": "contributor", "type": "User"}),
+                       dict(user={"login": agent.BOT, "type": "User"}),
+                       dict(pull_request={}),
+                       dict(user=None), dict(title=ticket["title"] + " x@example.org"),
+                       dict(body=body + "\nx@example.org"),
+                       dict(body=body.replace(agent.URL, "https://example.org")),
+                       dict(body=body.replace("12345678901", "11111111111", 1))):
+            with self.subTest(change=change):
+                note, sample = classify(dict(ticket, **change), {})
+                self.assertIn("敏感", note)
+                self.assertIsNone(sample)
 
     def test_alert_is_fixed_and_scoped(self):
         api = Mock(return_value=[])

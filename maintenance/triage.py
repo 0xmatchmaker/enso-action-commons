@@ -9,7 +9,7 @@ import re
 
 import contribute
 from maintenance.github import GitHub, URL
-from maintenance.collaboration import matches
+from maintenance.collaboration import is_alert_issue, matches
 from maintenance.review import review
 
 SAMPLES = [
@@ -29,6 +29,8 @@ def classify(issue, tasks):
     text = title + "\n" + body
     if len(text) > 4096:
         return "长文本，请人工分诊并核对隐私", None
+    if is_alert_issue(issue):
+        return "维护提醒 · 核对关联运行及后续重跑结果", None
     if (contribute.CONTACT.search(text) or contribute.PHONE.search(text)
             or re.search(r"(?i)private key|password\s*[:=]|bearer\s+|密钥泄露|凭证泄露", text)):
         return "疑似敏感信息，优先人工处理，跳过模型", None
