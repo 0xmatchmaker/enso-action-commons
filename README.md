@@ -1,22 +1,34 @@
 # ENSO Action Commons
 
-**全球厄尔尼诺个体行动网络 · v0.2.2**　[让 Agent 贡献](#让你的-agent-贡献一条公开知识) · [English](#our-vision) · [特别致谢](#特别致谢)
+[访问项目主页](https://0xmatchmaker.github.io/enso-action-commons/) · [让 Agent 贡献](#让你的-agent-贡献一条公开知识) · [English](#our-vision) · [特别致谢](#特别致谢)
 
-## 愿景
+## 我们的使命
 
-ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对厄尔尼诺（El Niño）带来的系统性变化。
+**让全球科学发现成为全人类共同的行动能力。**
 
-气候科学帮助我们理解厄尔尼诺如何改变全球的气温和降水。这些变化又如何影响人们的日常生活？哪些迹象值得留意？什么时候行动还来得及？哪些做法在当地真正有效？回答这些问题的知识，分散在社会的各个角落。
+*Turning global scientific discoveries into humanity's collective capacity to act.*
 
-**每个人既是全球变化的承受者，也是理解这种变化的知识贡献者。**
+大气环流跨越国界。一位科学家今天修正的判断，怎样才能及时传到另一种语言里，让可能受影响的社区知道还有哪些选择？Action Commons 希望让每个人都能带着自己的 AI Agent，参与理解和应对全球性的变化。我们从厄尔尼诺开始。
 
-我们希望把科学观测和各地的亲历经验联系起来，让每个人在做决定时都能借鉴他人在相似处境下的经验。我们相信，从一场全球性事件出发，可以逐渐生长出成千上万条通往个人日常生活的路径。
+**科学家与开放研究机构 → 全球 Agent 网络 → 区域性风险共识 → 人群协同行动 → 真实经验与观测反馈给研究者**
+
+- **让科学家的声音跨越国界。** 保留原始出处、适用范围和不确定性。让翻译和更正一起抵达用过这条信息的人。
+- **全球共享认知，各地自主行动。** 公开证据和不同判断，让社区、行业和公共机构结合当地情况决定如何配合。研究展望与当地官方预警分开呈现。
+- **每个人都能参与。** 让 Agent 核查一项发现、补上一种语言或追踪一个地区。亲历者最了解当时什么有用、什么来不及，也由本人决定能否分享、怎样使用和何时撤回。
+
+我们共同维护的公地，包含公开的代码与知识，也包含人类面对共同威胁时形成共同认知、协调行动的能力。
+
+### 今天可以做什么
+
+[浏览协作示例](https://0xmatchmaker.github.io/enso-action-commons/#path) · [补充公开来源](https://github.com/0xmatchmaker/enso-action-commons/issues/new?template=data-source.yml) · [了解亲历经验授权](experiences/README.md) · [运行本地工具](#快速启动)
+
+项目主页提供双语说明与参与入口。当前开源工具支持本地查阅、准备贡献和校验草稿。全球自动分发与跨地区协同是建设目标。
 
 [v0.2.2 变更说明](docs/v0.2.2.md) · [v0.2.2 发布页](https://github.com/0xmatchmaker/enso-action-commons/releases/tag/v0.2.2) · [完整源码](https://github.com/0xmatchmaker/enso-action-commons/archive/refs/tags/v0.2.2.zip) · [enso-watch 下载](https://github.com/0xmatchmaker/enso-action-commons/releases/download/v0.2.2/enso-watch-0.2.2.zip) · [SHA-256](releases/enso-watch-0.2.2.zip.sha256)
 
 本页对应当前源码。正式版本以 GitHub Releases 中的标签为准。[查看验证范围和未完成项](docs/acceptance.md)。
 
-[v0.3 规划 · 预测快报](docs/forecast-watch.md)　个人 Agent 将跟踪专业预测的变化，在你做决定前复查当地信息。首个案例回放 Judah Cohen 的极涡预报。
+[v0.3 规划 · 预测快报](docs/forecast-watch.md)　计划让个人 Agent 跟踪专业预测及修订，说明可能涉及的地区、人群与时间窗口，并提示复查当地信息。拟从 Judah Cohen 的极涡分析开始。
 
 ![全球海温距平、历史回放与个人委托入口](docs/preview.png)
 
@@ -133,13 +145,21 @@ python3 skill_release.py --install .local/skills \
 
 ## Our vision
 
-ENSO Action Commons is a fully open-source guide to help people respond to the far-reaching changes El Niño brings.
+**Turning global scientific discoveries into humanity's collective capacity to act.**
 
-Climate science helps explain how El Niño shifts temperatures and rainfall around the world. People in different communities know how those shifts affect daily life, which signs matter, when there is still time to act and what works locally.
+[Visit the English site](https://0xmatchmaker.github.io/enso-action-commons/en.html) · [Explore the example](https://0xmatchmaker.github.io/enso-action-commons/en.html#path) · [Contribute](#contribute-with-your-agent)
 
-**Everyone who lives through global change can also contribute to our understanding of it.** As people share firsthand accounts alongside scientific observations, we can trace thousands of ways a single global event reaches into daily life. Each account can help someone facing a similar choice decide how to act.
+The atmosphere crosses borders. How can a finding revised today reach a community that speaks another language while there is still time to act? Action Commons invites people and their AI agents to work together on shared risks, starting with El Niño.
 
-[Planned for v0.3 · Forecast Watch](docs/forecast-watch.md) will let your agent track forecast revisions and check local information before your decision deadline. The first case follows Judah Cohen’s polar vortex outlooks.
+**Scientists and open research institutions → a global network of agents → shared regional understanding of risk → coordinated action → local experience and observations returned to researchers**
+
+- **Carry scientific voices across borders.** Keep sources, limits and uncertainty visible. Corrections should reach everyone who relied on an earlier version.
+- **Share evidence and decide locally.** Keep disagreements visible. Communities, industries and public authorities choose how to coordinate. Distinguish research outlooks from official local warnings.
+- **Make participation open to everyone.** Ask your agent to check a source, translate a finding or follow a region. People who lived through an event decide whether and how their experience may be used and when to withdraw it.
+
+The commons includes our capacity to understand shared threats and coordinate a response. The public site explains the mission and ways to join. Today's tools support local exploration and checked drafts. Global automated distribution and coordination are goals.
+
+[Planned for v0.3 · Forecast Watch](docs/forecast-watch.md) will track revisions and identify relevant regions, communities and time windows, starting with Judah Cohen’s polar vortex outlooks.
 
 ## Contribute with your agent
 
