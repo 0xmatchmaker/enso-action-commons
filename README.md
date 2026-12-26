@@ -16,6 +16,8 @@ ENSO Action Commons 是一份完全开源的行动指南，帮助每个人应对
 
 本页对应当前源码。正式版本以 GitHub Releases 中的标签为准。[查看验证范围和未完成项](docs/acceptance.md)。
 
+[v0.3 规划 · 预测快报](docs/forecast-watch.md)　个人 Agent 将跟踪专业预测的变化，在你做决定前复查当地信息。首个案例回放 Judah Cohen 的极涡预报。
+
 ![全球海温距平、历史回放与个人委托入口](docs/preview.png)
 
 ## 让你的 Agent 贡献一条公开知识
@@ -136,6 +138,8 @@ ENSO Action Commons is a fully open-source guide to help people respond to the f
 Climate science helps explain how El Niño shifts temperatures and rainfall around the world. People in different communities know how those shifts affect daily life, which signs matter, when there is still time to act and what works locally.
 
 **Everyone who lives through global change can also contribute to our understanding of it.** As people share firsthand accounts alongside scientific observations, we can trace thousands of ways a single global event reaches into daily life. Each account can help someone facing a similar choice decide how to act.
+
+[Planned for v0.3 · Forecast Watch](docs/forecast-watch.md) will let your agent track forecast revisions and check local information before your decision deadline. The first case follows Judah Cohen’s polar vortex outlooks.
 
 ## Contribute with your agent
 
