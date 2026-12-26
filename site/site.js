@@ -25,9 +25,20 @@ window.addEventListener('hashchange',keepSection)
 
 // Orthographic projection of the repository's NASA Blue Marble texture.
 // Paths are an illustration of communication, not meteorological observations.
-const image = new Image()
-image.onload = () => globe(image)
-image.src = 'blue-marble.jpg'
+// The first paint uses a cached frame of this canvas. Render from the original
+// texture only if the browser could not load the compact WebP version.
+const network = document.getElementById('network')
+function fallback() {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 1240
+  canvas.setAttribute('aria-hidden','true')
+  network.replaceWith(canvas)
+  const image = new Image()
+  image.onload = () => globe(image)
+  image.src = 'blue-marble.jpg'
+}
+if (network && network.complete && !network.naturalWidth) fallback()
+else if (network) network.onerror = fallback
 
 function globe(image) {
   const canvas = document.querySelector('canvas')

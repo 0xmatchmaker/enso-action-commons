@@ -29,7 +29,7 @@ p{color:var(--muted)}
 .primary:hover,button:hover{background:#ffc386;color:#071821}
 .secondary{padding:12px 0}
 figure{width:54%;position:absolute;right:-4%;top:50%;transform:translateY(-50%);pointer-events:none}
-canvas{display:block;width:100%;height:auto}
+figure img,canvas{display:block;width:100%;height:auto}
 figcaption{position:absolute;font-size:12px;letter-spacing:.04em;bottom:9%;right:9%;color:#99b5bd}
 .light{background:#f3f3ed;color:#102830;position:relative}
 .columns,#join{padding-block:clamp(64px,6.3vw,104px)}
