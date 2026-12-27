@@ -1,0 +1,22 @@
+{
+  "id": "pe-anchovies-1972",
+  "task": "pe-fisheries",
+  "region": "pe",
+  "layer": "eco",
+  "coverage": "1972/1973",
+  "evidence": "historical",
+  "status": "supported",
+  "zh": "1972–73年鳀鱼种群崩溃，数百万只海鸟死亡，秘鲁经济与政府受到冲击。原文将此事记在厄尔尼诺年表里。",
+  "en": "In 1972–73 the anchovy population crashed, millions of seabirds died, and Peru's economy and government were disrupted. The page records this in its El Niño chronology.",
+  "scope": "仅限该页1972–73年记述中的鳀鱼崩溃、海鸟死亡，以及对秘鲁经济与政府的冲击。不包括其他年份、其他海区或当前种群。",
+  "uncertainty": "原文没有给出崩溃幅度、海鸟种类、地点坐标、渔获量或捕捞努力量，也没有比较海洋异常与捕捞压力。不能据此做单一归因，也不能当作当下预报。",
+  "source": {
+    "publisher": "NASA",
+    "title": "El Niño",
+    "url": "https://science.nasa.gov/earth/explore/el-nino/",
+    "locator": "El Niño in Human History — 20th Century — sentence beginning “In 1972–73, the anchovy population crashed”",
+    "accessed": "2026-12-27",
+    "supports": "该句写明1972–73年鳀鱼种群崩溃、导致数百万只海鸟死亡，并冲击秘鲁经济与政府；所在小节把这些事件放在厄尔尼诺年表中。"
+  },
+  "reuse": "public-link-own-summary"
+}
