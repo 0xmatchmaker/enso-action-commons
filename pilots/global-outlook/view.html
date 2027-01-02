@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ENSO Action Commons · 全球气候风险</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3ef;color:#123936;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif}
+header{background:#103737;color:white}header>div,.frame{max-width:1390px;margin:auto;padding:0 4vw}header>div,.row,.tools,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{height:66px;justify-content:space-between}.logo{font-size:15px;font-weight:640;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);line-height:1.32;letter-spacing:-.8px}h2{font-size:21px;line-height:1.42}h3{font-size:15px}p{margin:6px 0 11px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #c8d5d0;background:#fff;padding:8px 11px;max-width:100%}button,select{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{border-color:#108069;outline-offset:2px}
+header select{background:#194441;border-color:#4e716d;font-size:14px}header option{color:#fff}
+a{color:#00695c;text-decoration:underline;text-underline-offset:3px}summary{cursor:pointer;font-size:14px;font-weight:560}
+.tools{justify-content:space-between;margin:24px 0 16px}.label,.muted,small{font-size:13px;color:#536f6a}.label{font-weight:620;letter-spacing:.65px}
+.intro{max-width:950px;font-size:15px;color:#34534e}.row{justify-content:space-between}
+.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 13px}.filters button{min-width:max-content;font-size:14px}
+.on,.primary{background:#126652;color:white;border-color:#126652}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.mapbox{background:#103436;border-radius:15px;color:#ecf7ef;overflow:hidden}.maptitle{padding:17px 20px 0}.maptitle small,.mapbox small{color:#b7d5cb}
+.map{display:block;width:100%;height:auto}
+#pins g{cursor:pointer} #pins g:hover .ring,#pins g:focus .ring{stroke:white;stroke-width:4}#pins text{font:700 18px Arial;text-anchor:middle;pointer-events:none;fill:#0f3335}
+.legend{padding:8px 16px 15px;display:flex;align-items:center;gap:9px 16px;font-size:12px;flex-wrap:wrap}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.list{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{display:flex;align-items:center;text-align:left;font-size:13.5px;gap:10px;line-height:1.4;padding:11px;min-height:62px}
+.item.selected{border-color:#10735d;box-shadow:inset 0 0 0 1px #10735d;background:#edf9f3}.num{min-width:28px;height:28px;line-height:28px;font-weight:700;border-radius:50%;color:#123936;font-size:13px;text-align:center}
+.panel{border-radius:14px;background:#fff;padding:22px 23px;border:1px solid #d6e0db;min-width:0;overflow-wrap:anywhere}#detail{scroll-margin-top:12px}
+.panel .type{display:inline-block;font-weight:650;letter-spacing:.3px;font-size:12px;padding:3px 9px;border-radius:6px;margin-bottom:10px}
+.rulebox{background:#eaf4ef;border-radius:9px;padding:13px 15px;margin:14px 0}.rulebox b{display:block;font-size:18px;line-height:1.45;text-wrap:balance;margin:3px 0 6px}
+.tabs{gap:15px;border-bottom:1px solid #dbe6e0;margin-bottom:15px}
+.tabs button{border:0;border-bottom:3px solid transparent;padding:6px 0;border-radius:0;font-weight:580;font-size:14px}.tabs .active{color:#0c715b;border-bottom-color:#0c715b}
+.block{margin:12px 0;padding-left:13px;border-left:3px solid #c7d8ce}.block.check{border-color:#25a288}.block.back{border-color:#d99539}.block p{font-size:14px}
+.panel details{border-top:1px solid #dce5df;margin-top:15px;padding-top:10px}form{display:grid;gap:9px}label{display:block;font-size:14px}form input:not([type=checkbox]),form textarea,form select{display:block;width:100%;margin-top:4px;font-size:14px}form textarea{min-height:67px;resize:vertical}input[type=checkbox]{accent-color:#126652}
+.note{font-size:13px;color:#536f6a;margin-top:6px}.entry{font-size:14px;white-space:pre-wrap;background:#f3f6f3;margin:10px 0;padding:12px;border-radius:6px}.links{font-size:13px;line-height:2.1}
+.foot{margin:20px 0 42px;border-top:1px solid #ccd9d1;padding:16px 0;font-size:13px;color:#46625d}.alert{color:#8b4420;font-size:13px}.notice{display:none;background:#113f39;color:white;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:9px;width:max-content;max-width:90%}
+.terms{margin-top:14px;background:white;border-radius:10px;padding:14px 17px}.terms p{font-size:14px}.terms a{display:inline-block;margin-right:10px}.print{display:none}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.mapbox{max-width:100%}.left{display:contents}.mapbox{order:1}.panel{order:2}.list{order:3;margin:0}.tools{margin:18px 0 10px}.maptitle{padding:12px 14px 0}.panel{padding:16px}.tabs{gap:12px}.grid{gap:12px}.list .item{font-size:13px;min-width:0}.item small{font-size:11px}header>div{height:58px}.logo{font-size:13px}header select{font-size:13px;padding:6px}.intro{font-size:14px}.item{padding:9px;gap:6px}.legend{padding:6px 12px 12px;font-size:11px}.frame{padding:0 3vw}.maptitle small{font-size:11px}.rulebox b{font-size:16px}}
+@media(max-width:415px){.logo{font-size:12px;gap:6px}.tabs{gap:9px}.tabs button{font-size:13px}.num{min-width:22px;height:22px;line-height:22px}.maptitle{font-size:12px}}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:13px}header,.frame,.notice{display:none!important}.print{display:block}.paper{padding:37px 43px;width:210mm;height:296.8mm;break-after:page;position:relative}.paper:last-child{break-after:auto}.paper h1{font-size:27px;margin-top:12px}.paper h2{font-size:18px;margin:11px 0 5px}.paper .mapbox{max-width:665px;margin:12px auto}.paper .legend{padding:0 12px 10px}.paper .maptitle{padding:10px 14px 0}.paper .stamp{border-bottom:1px solid #8caaa3;padding-bottom:9px;color:#35645b}.paper .end{position:absolute;bottom:24px;width:705px;padding-top:9px;border-top:1px solid #acbfb9;color:#516d68}.paper .brief{margin-top:9px;padding:9px 0;border-top:1px solid #bfcec6}.paper p{margin:4px 0;font-size:13px}.paper .case{display:flex;gap:12px;margin-top:7px;padding:7px 0 0;border-top:1px solid #bdd1c7}.case h3{font-size:15px}.case .tag{font-size:12px;color:#2b6659}.paper .label{font-size:12px}.paper .notes{font-size:12px;line-height:1.55}.paper .cname{font-size:14px;font-weight:650}}
+</style>
+<header><div><div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#8ae0bb" stroke-width="1.6"><circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="7" ry="14"/><path d="M2 16H30M5 8Q16 14 27 8M5 24Q16 18 27 24"/></svg> ENSO Action Commons</div><select id="lang" aria-label="Language"><option value="0">简体中文</option><option value="1">English</option><option value="2">Español</option></select></div></header>
+<main class="frame"><div id="top"></div><div class="filters" id="filters"></div>
+<div class="grid"><div class="left"><div class="mapbox" id="geo"><div class="row maptitle" id="maptitle"></div>
+<svg class="map" viewBox="-22 0 1126 443" role="group" aria-label="Map">
+<defs><pattern id="gr" width="90" height="90" y="72" patternUnits="userSpaceOnUse"><path d="M0 90V0H90" fill="none" stroke="#5d8f89" stroke-opacity=".27"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="443" fill="url(#gr)"/>
+<path d="%%COAST%%" fill="#386762" stroke="#52847a" stroke-width=".65" fill-rule="evenodd"/>
+<path d="M0 252H1080" stroke="#c0dfd6" opacity=".38" stroke-dasharray="4 7"/>
+<g id="pins"></g></svg>
+<div class="legend" id="legend"></div></div><div class="list" id="list"></div></div>
+<section class="panel" id="detail" tabindex="-1"></section></div>
+<div class="terms" id="terms"></div><div class="foot" id="foot"></div></main>
+<div id="print" class="print"></div><div class="notice" id="notice" role="status"></div>
+<script>const book=%%BUNDLE%%;
+%%CODE%%
+</script></html>

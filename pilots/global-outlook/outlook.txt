@@ -1,0 +1,69 @@
+# ID | category | sources | place + exposure (zh/en/es) | mechanism | checkpoint evidence | reversal
+sea|seed|iri,wmo,tmd|东南亚 · 橡胶、油棕与稻米|Southeast Asia · Rubber, oil palm and rice|Sudeste asiático · Caucho, palma y arroz
+对流东移可能减少降水。泰南先查根区失水，越南三角洲另查盐水入侵。|Convection shifting east may suppress rain. Check soil moisture in southern Thailand and salinity in the Mekong Delta separately.|El desplazamiento de la convección al este puede reducir la lluvia. Vigilar la humedad del suelo en el sur de Tailandia y la salinidad en el delta del Mekong.
+至少两片月雨量不及常年六成且后两周仍偏干，升高关注。看可割日相近时的单次出胶。|Escalate if two zones get under 60% of normal rain and the next two weeks look dry. Compare latex per tap on similar workdays.|Elevar la atención si dos zonas reciben menos del 60 % de la lluvia normal y se prevén dos semanas secas. Comparar el látex por sangría.
+三片累计已高于各自季末上限，则跨区大旱无法达标。少雨也可能增加可割日。|If three zones exceed their seasonal drought caps, the event cannot occur. Less rain can increase tapping days.|Si tres zonas superan sus límites estacionales, no se cumple el criterio. Menos lluvia puede permitir más días de sangría.
+yang|river|cj,cpc,lag|长江 · 干流与两湖|Yangtze · Main stem and lakes|Yangtsé · Cauce principal y lagos
+印度洋余暖可能维持菲律宾海异常反气旋。副高西北缘若停在长江，梅雨可能延长。|Residual Indian Ocean warmth may sustain an anomalous Philippine Sea anticyclone. A stationary ridge flank could prolong the rain season.|El calor residual del Índico puede sostener un anticiclón sobre el mar de Filipinas. Un flanco estacionario podría prolongar las lluvias.
+复查 4–6 月 RONI 预报。3 月查印度洋是否连续两月偏暖至少 0.5°C、菲律宾海反气旋是否持续两旬。5 月查两湖水位与库容。|Recheck Apr–Jun RONI. In March look for two months of Indian Ocean anomalies ≥0.5°C and 20 days of anomalous anticyclonic flow. In May check lake levels and reservoir space.|Revisar RONI de abril a junio. En marzo buscar dos meses con anomalías ≥0,5 °C en el Índico y 20 días de circulación anticiclónica anómala. En mayo revisar lagos y embalses.
+副高覆盖长江、雨带北跳，或湖库错峰，都削弱大洪水路径。上游仍可能单独编号。|A ridge over the basin, rain shifting north or staggered peaks weaken the major flood scenario. An upstream flood may still be numbered.|Una dorsal sobre la cuenca, lluvias al norte o picos desfasados reducen el riesgo de gran crecida. Aún puede numerarse una crecida aguas arriba.
+amazon|dry|iri,wmo|巴西亚马孙 · 马瑙斯|Brazil · Manaus, Amazon|Brasil · Manaos, Amazonía
+雨季少雨可能削弱流域补水，影响枯水期航道。|Weak wet-season recharge could affect navigation later in the year.|Una recarga insuficiente en la temporada de lluvia puede afectar la navegación más adelante.
+看上游面雨量、内格罗河马瑙斯站水位涨速与船舶吃水通告。|Check upstream rain, the Rio Negro rise at Manaus and draft notices.|Revisar la lluvia aguas arriba, el ascenso del río Negro y los avisos de calado.
+上游持续补水且航道正常，撤回限航推断。|Sustained upstream inflow and normal navigation weaken the restriction scenario.|Los aportes sostenidos y la navegación normal debilitan la hipótesis de restricciones.
+za|dry|wmo,iri|南非 · 玉米带|South Africa · Maize belt|Sudáfrica · Zona maicera
+高温叠加少雨，玉米开花期受水分胁迫的风险上升。|Heat and scarce rain can stress maize during flowering.|El calor y la escasez de lluvia pueden afectar al maíz durante la floración.
+查开花期根区湿度、连续无雨天数与当地作物长势报告。|Check root moisture, dry spells and crop reports at flowering.|Comprobar humedad radicular, días sin lluvia e informes de cultivos durante la floración.
+及时补雨和稳定长势会削弱减产判断。|Timely rain and stable crop condition weaken the yield-loss case.|Lluvias oportunas y cultivos estables reducen el riesgo de pérdida.
+ph|dry|iri,wmo|菲律宾 · 吕宋岛|Philippines · Luzon|Filipinas · Luzón
+对流受抑可能减少水库入流，拖累旱季稻灌溉。|Suppressed convection may cut reservoir inflow for dry-season rice.|La menor convección puede reducir las entradas de agua para el arroz de estación seca.
+比较水库入流、灌溉轮次和稻田实际供水。|Check inflow, irrigation rotations and water reaching rice fields.|Comparar entradas, turnos de riego y agua que llega a los arrozales.
+蓄水足以履行配额时，保留缺雨判断，暂缓减产判断。|Adequate storage can meet allocations despite low rain.|Si las reservas cubren las cuotas, puede faltar lluvia sin pérdida de cosecha.
+fiji|dry|wmo,iri|斐济 · 维提岛|Fiji · Viti Levu|Fiyi · Viti Levu
+南太平洋降雨带偏移可能延长岛屿供水压力。|A shift in South Pacific rain belts could prolong island water stress.|El desplazamiento de las lluvias del Pacífico Sur podría prolongar la escasez de agua.
+查集水区雨量、水箱储量和供水限制天数。|Check catchment rain, water tanks and days under restrictions.|Revisar lluvia en cuencas, reservas y días con restricciones.
+局地暴雨补足水源后，下调缺水风险。|Lower shortage concerns if local storms replenish supplies.|Reducir el riesgo si las tormentas locales reponen las reservas.
+canal|dry|wmo,iri|巴拿马 · 加通湖|Panama · Gatún Lake|Panamá · Lago Gatún
+干季少雨加大水库消耗，可能影响运河船闸用水。|Dry-season deficits may strain lake storage for canal locks.|Menos lluvia en la estación seca puede limitar el agua para las esclusas.
+查加通湖水位、船舶吃水上限和每日过闸名额。|Check lake levels, draft limits and daily transit slots.|Consultar niveles del lago, límites de calado y cupos diarios de tránsito.
+若管理措施稳住水位、名额未收紧，不判定新增运输冲击。|Stable lake levels and slots argue against a new transport shock.|Niveles y cupos estables no respaldan una nueva interrupción.
+mex|dry|iri|墨西哥 · 哈利斯科州|Mexico · Jalisco|México · Jalisco
+少雨可能加快植被干燥，火险还要看风和点火源。|Dry vegetation can raise fire danger if winds and ignition coincide.|La vegetación seca puede elevar el peligro de incendio si coinciden viento e ignición.
+查可燃物湿度、强风和林火主管部门的实测火情。|Check fuel moisture, wind and confirmed fires from forestry agencies.|Verificar humedad del combustible, viento e incendios confirmados.
+若燃料仍湿或无强风，不能从少雨推出过火面积增加。|Wet fuel or light wind weakens the burned-area scenario.|Combustible húmedo o poco viento debilitan el escenario de mayor área quemada.
+us|wet|iri,wmo|美国 · 佛罗里达北部|USA · Northern Florida|EE. UU. · Norte de Florida
+冬季风暴路径偏南，反复降水可能引发小流域洪水。|A southerly storm track can bring repeated rain and small-river flooding.|Una trayectoria de tormentas al sur puede causar lluvias repetidas y crecidas locales.
+查连续七天累积雨量和河流站点是否达到官方洪水位。|Track seven-day rain and gauge crossings of official flood stages.|Revisar la lluvia de siete días y los umbrales oficiales de crecida.
+若降雨错开且河水迅速回落，可出现湿季但没有洪水。|Spaced storms and rapid drainage can leave a wet season without floods.|Tormentas separadas y drenaje rápido pueden evitar inundaciones.
+uy|wet|iri,wmo|乌拉圭 · 中部牧区|Uruguay · Central pasturelands|Uruguay · Pastizales del centro
+重复降雨遇到饱和土壤，低洼牧场易积水。|Repeated rain on saturated ground may flood low pastures.|Las lluvias repetidas sobre suelo saturado pueden anegar pasturas bajas.
+查土壤饱和度、河道水位和牧场道路中断记录。|Check soil saturation, river levels and rural road closures.|Comprobar saturación del suelo, niveles fluviales y cortes de caminos rurales.
+雨量增加但土壤仍有蓄水空间，牧草可能受益。|Available soil storage may let pasture benefit from rain.|Un suelo con capacidad de almacenar agua puede beneficiar a los pastos.
+ea|wet|wmo,iri|肯尼亚 · 内罗毕|Kenya · Nairobi|Kenia · Nairobi
+东非部分地区偏湿，短时强降水可能超过城市排水能力。|Wetter conditions in parts of East Africa could overload urban drainage during bursts of rain.|En partes de África oriental los aguaceros podrían superar el drenaje urbano.
+查小时雨强、排水设施和经核实的道路积水记录。|Check hourly intensity, drain conditions and verified flooded roads.|Verificar intensidad horaria, drenaje y anegamientos confirmados.
+降雨分散或排水畅通，暂不推断城市内涝。|Distributed rain or working drains weaken the urban flood case.|La lluvia distribuida o el buen drenaje reducen el riesgo urbano.
+ie|wet|iri,wmo|爱尔兰 · 中部低地|Ireland · Central lowlands|Irlanda · Tierras bajas centrales
+大西洋锋面连续过境可能抬高河流底水。|Repeated Atlantic fronts could raise river levels between storms.|El paso sucesivo de frentes atlánticos puede mantener altos los ríos.
+查两周累计雨量、河水退速和官方洪水警报。|Check two-week rain, river recession and official flood warnings.|Consultar lluvia quincenal, descenso fluvial y alertas de inundación.
+若风暴间隔足够长，河水可以在下一场雨前回落。|Long gaps between storms allow rivers to drain.|Intervalos largos entre tormentas permiten el descenso de los ríos.
+jp|wet|iri,wmo|日本 · 东京周边|Japan · Greater Tokyo|Japón · Área de Tokio
+降水偏多可能影响通勤，雨雪相态取决于冷空气。|More precipitation may disrupt travel. Cold air determines whether it falls as snow.|La precipitación puede afectar el transporte. El aire frío determina si cae nieve.
+查逐日降水、近地面气温和铁路运营公告。|Check daily precipitation, surface temperature and train notices.|Revisar precipitación diaria, temperatura y avisos ferroviarios.
+若以零散小雨为主，撤回大雪扰动推断。|Scattered light rain argues against snow disruption.|La lluvia ligera dispersa debilita la hipótesis de interrupciones por nieve.
+in|hot|wmo,iri|印度 · 那格浦尔|India · Nagpur|India · Nagpur
+偏暖可能增加户外热暴露，湿度和夜温会改变人体负担。|Warmth can raise outdoor heat exposure. Humidity and night temperatures matter.|El calor exterior aumenta la exposición. Influyen la humedad y las temperaturas nocturnas.
+看夜间最低气温、湿球温度与印度气象部门热浪通告。|Check overnight lows, wet-bulb temperature and official heatwave notices.|Vigilar mínimas nocturnas, temperatura de bulbo húmedo y avisos de ola de calor.
+季均偏暖而极端日未增加，不判定热浪频次上升。|A warm mean without more extreme days does not imply more heatwaves.|Una media cálida sin más días extremos no indica más olas de calor.
+es|hot|wmo,iri|西班牙 · 安达卢西亚|Spain · Andalusia|España · Andalucía
+偏暖可能提前物候、提高蒸发需求。冬季补雨可以抵消部分压力。|Warmth can advance growth and raise evaporative demand. Winter rain may offset it.|El calor puede adelantar el desarrollo y elevar la demanda evaporativa. La lluvia invernal puede compensarla.
+查果树物候、土壤湿度和灌溉水库蓄量。|Check fruit tree development, soil moisture and irrigation storage.|Revisar fenología de frutales, humedad del suelo y embalses de riego.
+若补雨充分且土壤稳定，不把偏暖等同于干旱。|Adequate recharge and stable soil moisture weaken the drought case.|La recarga y la humedad estable reducen el riesgo de sequía.
+au|wet|iri|澳大利亚 · 昆士兰东南部|Australia · Southeast Queensland|Australia · Sureste de Queensland
+4–6 月东澳部分地区偏湿，前期土壤水分决定径流响应。|Parts of eastern Australia may be wet in Apr–Jun. Initial soil moisture shapes runoff.|En abril–junio puede llover más al este. La humedad inicial condiciona la escorrentía.
+4 月初重查季报和土壤底水，再查逐周累计雨量与上游入流。|Revisit outlooks and initial moisture in April, then weekly rain and inflows.|Revisar previsiones y humedad en abril, luego lluvias semanales y aportes.
+若季报转干且土壤有余量，下调洪涝关注。|A dry forecast revision and available soil storage reduce flood concern.|Una revisión seca y suelo con capacidad libre reducen el riesgo.
+pac|ocean|gscu,reef|赤道太平洋 · 海洋热压力|Equatorial Pacific · Marine heat stress|Pacífico ecuatorial · Estrés térmico marino
+中东太平洋异常暖水持续，近岸珊瑚是否受损还取决于当地累积热压力。|Warm equatorial waters can persist. Reef damage depends on local accumulated heat exposure.|El calentamiento ecuatorial puede persistir. Los daños dependen del calor acumulado en cada arrecife.
+看 Niño 3.4 月距平。具体礁区另查 NOAA 累积热压力是否达到 4°C·周。|Track monthly Niño 3.4. Check individual reefs for NOAA heat stress reaching 4°C-weeks.|Seguir Niño 3.4 mensual. Comprobar si el estrés de cada arrecife alcanza 4 °C-semanas según NOAA.
+海温指数很高但礁区热压力低，不能宣称发生白化。|A warm basin and low local stress cannot establish bleaching.|Un océano cálido con estrés local bajo no demuestra blanqueamiento.

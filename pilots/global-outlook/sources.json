@@ -1,0 +1,10 @@
+{
+"wmo":["WMO","2026-12-22","https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"],
+"iri":["CCSR/IRI","2026-12","https://forecast.ccsr.columbia.edu/forecasts/seasonal"],
+"tmd":["TMD","2026-11-25","https://www.tmd.go.th/media/climate/3-months/newsdjf_2026_english.pdf"],
+"cj":["新华社 · Changjiang","2026-12-11","https://www.news.cn/20261211/d7341179695249f9bd3c9371367cb4de/c.html"],
+"cpc":["NOAA CPC","2026-12-10","https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_disc_dec2026/ensodisc.shtml"],
+"lag":["Xie et al.","2009-02","https://doi.org/10.1175/2008JCLI2544.1"],
+"gscu":["WMO GSCU","2026-12-22","https://wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-jfm2027"],
+"reef":["NOAA CRW","↗","https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php"]
+}

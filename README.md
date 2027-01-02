@@ -28,6 +28,8 @@
 
 本页对应当前源码。正式版本以 GitHub Releases 中的标签为准。[查看验证范围和未完成项](docs/acceptance.md)。
 
+**2027 年离线试点**　下载[全球风险地图](pilots/global-outlook/Global-Outlook.html)或[极端情景演练单](pilots/global-stress/Extreme-2027.html)，用浏览器打开。可切换中、英、西三种语言，逐项核查 17 个预测，或演算同一批物资何时会出现补给缺口。[数据、适用范围和复算](pilots/README.md)
+
 [v0.3 规划 · 预测快报](docs/forecast-watch.md)　计划让个人 Agent 跟踪专业预测及修订，说明可能涉及的地区、人群与时间窗口，并提示复查当地信息。拟从 Judah Cohen 的极涡分析开始。
 
 ![全球海温距平、历史回放与个人委托入口](docs/preview.png)
@@ -158,6 +160,8 @@ The atmosphere crosses borders. How can a finding revised today reach a communit
 - **Make participation open to everyone.** Ask your agent to check a source, translate a finding or follow a region. People who lived through an event decide whether and how their experience may be used and when to withdraw it.
 
 The commons includes our capacity to understand shared threats and coordinate a response. The public site explains the mission and ways to join. Today's tools support local exploration and checked drafts. Global automated distribution and coordination are goals.
+
+**2027 offline pilot** · Download the [global outlook](pilots/global-outlook/Global-Outlook.html) or [extreme scenarios](pilots/global-stress/Extreme-2027.html) and open the file in a browser. Review 17 forecasts or test a delivery delay in Chinese, English or Spanish. [Sources, limits and reproducibility](pilots/README.md)
 
 [Planned for v0.3 · Forecast Watch](docs/forecast-watch.md) will track revisions and identify relevant regions, communities and time windows, starting with Judah Cohen’s polar vortex outlooks.
 
