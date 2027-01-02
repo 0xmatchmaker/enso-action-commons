@@ -1,0 +1,600 @@
+{
+ "amazon": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=-60&latitude=-3&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    49.71,
+    28.57,
+    3.51
+   ],
+   [
+    42.76,
+    32.8,
+    3.61
+   ],
+   [
+    41.74,
+    34.39,
+    3.66
+   ],
+   [
+    32.08,
+    33.13,
+    3.63
+   ]
+  ]
+ },
+ "canal": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=-79.8&latitude=9.2&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    55.12,
+    31.24,
+    5.46
+   ],
+   [
+    29.65,
+    38.57,
+    5.41
+   ],
+   [
+    9.15,
+    41.37,
+    5.15
+   ],
+   [
+    6.54,
+    38.78,
+    4.87
+   ]
+  ]
+ },
+ "ea": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=36.8&latitude=-1.3&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    9.77,
+    10.55,
+    3.43
+   ],
+   [
+    13.6,
+    12.93,
+    3.44
+   ],
+   [
+    12.49,
+    12.52,
+    3.43
+   ],
+   [
+    5.39,
+    9.84,
+    3.38
+   ]
+  ]
+ },
+ "fiji": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=178&latitude=-17.75&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    14.42,
+    15.23,
+    3.43
+   ],
+   [
+    15.97,
+    17.28,
+    3.43
+   ],
+   [
+    12.41,
+    15.25,
+    3.37
+   ],
+   [
+    7.49,
+    15.14,
+    3.32
+   ]
+  ]
+ },
+ "id1": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=101.5&latitude=0.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    62.99,
+    37.91,
+    5.95
+   ],
+   [
+    76.66,
+    34.85,
+    5.94
+   ],
+   [
+    145.48,
+    27.21,
+    6.2
+   ],
+   [
+    167.34,
+    26.49,
+    6.49
+   ]
+  ]
+ },
+ "id2": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=103.5&latitude=-1.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    49.18,
+    39.13,
+    4.88
+   ],
+   [
+    46.45,
+    40.48,
+    4.82
+   ],
+   [
+    92.66,
+    31.19,
+    4.95
+   ],
+   [
+    129.8,
+    20.27,
+    5.29
+   ]
+  ]
+ },
+ "id3": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=104&latitude=-3.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    136.05,
+    34.48,
+    5.74
+   ],
+   [
+    57.45,
+    41.49,
+    5.53
+   ],
+   [
+    96.53,
+    29.25,
+    5.62
+   ],
+   [
+    110.31,
+    28.88,
+    5.75
+   ]
+  ]
+ },
+ "ie": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=-8&latitude=53&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    12.73,
+    1.4,
+    4.35
+   ],
+   [
+    10.55,
+    3.33,
+    4.34
+   ],
+   [
+    31.43,
+    4.59,
+    4.43
+   ],
+   [
+    23.3,
+    5.13,
+    4.52
+   ]
+  ]
+ },
+ "jp": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=139.7&latitude=35.7&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    11.66,
+    11.69,
+    5.71
+   ],
+   [
+    60.03,
+    10.56,
+    5.83
+   ],
+   [
+    52.82,
+    10.58,
+    5.96
+   ],
+   [
+    22.08,
+    11.31,
+    6.06
+   ]
+  ]
+ },
+ "mex": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=-103.4&latitude=20.7&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    0.0,
+    16.97,
+    4.64
+   ],
+   [
+    0.9,
+    15.21,
+    4.51
+   ],
+   [
+    2.25,
+    12.12,
+    4.41
+   ],
+   [
+    0.53,
+    13.59,
+    4.31
+   ]
+  ]
+ },
+ "my2": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=113.5&latitude=3&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    54.69,
+    35.15,
+    5.93
+   ],
+   [
+    61.0,
+    37.06,
+    5.95
+   ],
+   [
+    42.69,
+    41.09,
+    5.82
+   ],
+   [
+    48.23,
+    34.86,
+    5.78
+   ]
+  ]
+ },
+ "my3": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=118&latitude=5.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    47.2,
+    37.08,
+    6.04
+   ],
+   [
+    26.29,
+    39.48,
+    5.93
+   ],
+   [
+    40.21,
+    38.38,
+    5.88
+   ],
+   [
+    21.72,
+    37.75,
+    5.76
+   ]
+  ]
+ },
+ "my4": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=102.5&latitude=2.75&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    43.62,
+    35.11,
+    6.18
+   ],
+   [
+    34.14,
+    36.92,
+    5.93
+   ],
+   [
+    50.06,
+    29.38,
+    5.82
+   ],
+   [
+    80.26,
+    27.33,
+    5.86
+   ]
+  ]
+ },
+ "ph": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=121.5&latitude=16.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    41.41,
+    22.21,
+    5.98
+   ],
+   [
+    18.32,
+    24.7,
+    5.86
+   ],
+   [
+    22.44,
+    23.85,
+    5.72
+   ],
+   [
+    42.53,
+    19.94,
+    5.76
+   ]
+  ]
+ },
+ "th1": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=100.5&latitude=7&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    43.91,
+    33.08,
+    5.45
+   ],
+   [
+    34.72,
+    36.69,
+    5.36
+   ],
+   [
+    20.49,
+    38.08,
+    5.25
+   ],
+   [
+    42.88,
+    39.32,
+    5.19
+   ]
+  ]
+ },
+ "th2": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=99.5&latitude=8.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    39.98,
+    33.68,
+    6.23
+   ],
+   [
+    26.17,
+    36.41,
+    6.05
+   ],
+   [
+    13.5,
+    37.68,
+    5.83
+   ],
+   [
+    13.85,
+    36.76,
+    5.62
+   ]
+  ]
+ },
+ "th3": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=99.25&latitude=9&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    38.02,
+    33.74,
+    5.98
+   ],
+   [
+    31.65,
+    36.5,
+    5.78
+   ],
+   [
+    18.56,
+    38.03,
+    5.53
+   ],
+   [
+    24.72,
+    35.89,
+    5.35
+   ]
+  ]
+ },
+ "us": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=-84.3&latitude=30.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    39.25,
+    11.02,
+    2.81
+   ],
+   [
+    100.73,
+    10.56,
+    3.12
+   ],
+   [
+    6.68,
+    10.82,
+    3.31
+   ],
+   [
+    78.69,
+    10.73,
+    3.45
+   ]
+  ]
+ },
+ "uy": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=-56&latitude=-32.8&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    31.78,
+    31.79,
+    4.39
+   ],
+   [
+    22.65,
+    29.42,
+    4.28
+   ],
+   [
+    10.83,
+    34.0,
+    4.2
+   ],
+   [
+    231.76,
+    26.41,
+    5.05
+   ]
+  ]
+ },
+ "vn1": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=105.75&latitude=10&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    34.97,
+    35.21,
+    6.2
+   ],
+   [
+    20.07,
+    37.6,
+    6.05
+   ],
+   [
+    6.32,
+    38.08,
+    5.78
+   ],
+   [
+    12.89,
+    34.75,
+    5.54
+   ]
+  ]
+ },
+ "vn2": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=105.25&latitude=10.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    46.61,
+    33.54,
+    5.96
+   ],
+   [
+    31.47,
+    35.11,
+    5.88
+   ],
+   [
+    9.96,
+    34.3,
+    5.63
+   ],
+   [
+    11.84,
+    32.76,
+    5.37
+   ]
+  ]
+ },
+ "vn3": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=105.5&latitude=9.5&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    34.3,
+    37.72,
+    6.47
+   ],
+   [
+    19.18,
+    38.53,
+    6.24
+   ],
+   [
+    8.52,
+    39.47,
+    5.93
+   ],
+   [
+    12.6,
+    35.85,
+    5.65
+   ]
+  ]
+ },
+ "za": {
+  "read": "2027-01-02",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=EVLAND,EVPTRNS,PRECTOTCORR,GWETROOT&community=AG&longitude=27&latitude=-27&start=20261201&end=20261231&format=JSON",
+  "weeks": [
+   [
+    2.17,
+    9.06,
+    2.43
+   ],
+   [
+    5.44,
+    9.14,
+    2.38
+   ],
+   [
+    3.85,
+    9.49,
+    2.38
+   ],
+   [
+    11.92,
+    8.87,
+    2.33
+   ]
+  ]
+ }
+}
